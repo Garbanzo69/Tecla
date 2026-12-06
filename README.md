@@ -6,7 +6,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 
 - Curso adaptativo: prueba de nivel, ejercicios que se ajustan a tus estrellas, práctica diaria personalizada con repaso espaciado y tus notas débiles, tempo adaptativo y consejos tras cada intento.
 - 98 lecciones en 17 unidades, con teoría musical (intervalos, escalas, acordes, armaduras), lectura de partitura sin ayudas, técnica (Hanon, pentacordios en 12 tonalidades, cadencias) e improvisación con banda. Además: Do central, posiciones, ritmo, dos manos, sostenidos, escalas, acordes, arpegios, bajo Alberti, tonalidades menores y repertorio.
-- 1.351 canciones libres (folk, infantiles, Navidad, clásica con sonatinas de Beethoven y mazurcas de Chopin, ragtime y corales de Bach), con 5 niveles de dificultad.
+- 1.492 canciones libres (folk, infantiles, Navidad, clásica con sonatinas de Beethoven y mazurcas de Chopin, ragtime y corales de Bach), con 5 niveles de dificultad.
 - Modos Aprender (te espera), Tocar (a tempo, con puntuación) y Escuchar; por manos; velocidad del 30 al 150 %; bucle de 2 o 4 compases.
 - Vista en cascada o en partitura, digitación automática, contador de tiempos y tres niveles de ayuda.
 - Entrenar: lectura de notas por notas guía con repaso espaciado por cajas (Leitner) lectura por intervalos (método Faber) y lectura de acordes, contrarreloj de notas con récord, oído (repite la melodía y oído funcional tras una cadencia, en mayor y menor, y acordes mayores, menores y disminuidos de oído), ritmo con sílabas Kodály (ta, ti-ti, también en 3/4 y 6/8) dictado rítmico y melódico, teoría respondiendo en el piano (también grados, círculo de quintas, inversiones y acordes con séptima con su cifrado), pedal sincopado e improvisación (libre o en pregunta y respuesta con la banda).
@@ -21,7 +21,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Mis canciones: importa tus MIDI o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
 - Perfil con gráfica de las dos últimas semanas (minutos y % de acierto) y evolución de tus intentos en cada canción.
 - Antes de empezar, la cuenta atrás te dice dónde colocar cada mano y con qué dedo.
-- Biblioteca con filtros «a mi nivel» y «una mano / dos manos»; opción de letra grande.
+- Biblioteca con favoritas y filtros «a mi nivel» y «una mano / dos manos»; opción de letra grande.
 - Pedal izquierdo o central del piano para pausar y seguir.
 - Calibración del retardo del piano (MIDI y audio) para juzgar bien el ritmo.
 - Copia de seguridad del progreso para pasarlo del iPad a otro aparato.
