@@ -6,16 +6,16 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 
 - Curso adaptativo: prueba de nivel, ejercicios que se ajustan a tus estrellas, práctica diaria personalizada con repaso espaciado y tus notas débiles, tempo adaptativo y consejos tras cada intento.
 - 98 lecciones en 17 unidades, con teoría musical (intervalos, escalas, acordes, armaduras), lectura de partitura sin ayudas, técnica (Hanon, pentacordios en 12 tonalidades, cadencias) e improvisación con banda. Además: Do central, posiciones, ritmo, dos manos, sostenidos, escalas, acordes, arpegios, bajo Alberti, tonalidades menores y repertorio.
-- 1.492 canciones libres (folk, infantiles, Navidad, clásica con sonatinas de Beethoven y mazurcas de Chopin, ragtime y corales de Bach), con 5 niveles de dificultad.
+- 1.502 canciones libres (folk, infantiles, Navidad, clásica con sonatinas de Beethoven y mazurcas de Chopin, ragtime y corales de Bach), con 5 niveles de dificultad.
 - Modos Aprender (te espera), Tocar (a tempo, con puntuación) y Escuchar; por manos; velocidad del 30 al 150 %; bucle de 2 o 4 compases.
 - Vista en cascada o en partitura, digitación automática, contador de tiempos y tres niveles de ayuda.
-- Entrenar: lectura de notas por notas guía con repaso espaciado por cajas (Leitner) lectura por intervalos (método Faber) y lectura de acordes, contrarreloj de notas con récord, oído (repite la melodía y oído funcional tras una cadencia, en mayor y menor, y acordes mayores, menores y disminuidos de oído), ritmo con sílabas Kodály (ta, ti-ti, también en 3/4 y 6/8) dictado rítmico y melódico, teoría respondiendo en el piano (también grados, círculo de quintas, inversiones y acordes con séptima con su cifrado), pedal sincopado e improvisación (libre o en pregunta y respuesta con la banda).
+- Entrenar: lectura de notas por notas guía con repaso espaciado por cajas (Leitner) lectura por intervalos (método Faber) y lectura de acordes, contrarreloj de notas con récord, oído (repite la melodía y oído funcional tras una cadencia, en mayor y menor, y acordes mayores, menores y disminuidos de oído), ritmo con sílabas Kodály (ta, ti-ti, también en 3/4 y 6/8) dictado rítmico y melódico, cadencias de oído, teoría respondiendo en el piano (también grados, círculo de quintas, inversiones, escalas de blues y modos, y acordes con séptima con su cifrado), pedal sincopado e improvisación (libre o en pregunta y respuesta con la banda).
 - Modo Estudiar: cada canción por secciones (escuchar, solo ritmo, manos separadas despacio, juntas a tempo).
 - Mapa de errores compás a compás con práctica dirigida de los compases difíciles y escalones de tempo: cada vuelta limpia del bucle sube un 5 %.
 - Calentamiento de 1 minuto en la tonalidad de cada canción (cinco dedos y acordes I–V–I) antes de tocarla.
 - Repaso espaciado de canciones: la práctica de hoy te propone repasar una canción justo antes de olvidarla.
 - Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa.
-- Partitura con armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
+- Partitura con dinámicas (p, mf, f…) cuando la fuente las trae, armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
 - Banda de acompañamiento (batería, bajo y acordes) generada para cada canción.
 - Mis canciones: importa tus MIDI o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
