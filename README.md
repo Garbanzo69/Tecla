@@ -16,6 +16,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Repaso espaciado de canciones: la práctica de hoy te propone repasar una canción justo antes de olvidarla.
 - Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa y nota de examen (notas, ritmo y continuidad).
 - Grábate: al terminar, escucha cómo ha sonado tu interpretación.
+- Sonido de piano de cola, piano eléctrico u órgano; «Seguir practicando» con tus últimas canciones.
 - Informe de progreso en texto para tu profesor.
 - Partitura con dinámicas (p, mf, f…) cuando la fuente las trae, armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
