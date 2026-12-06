@@ -10,7 +10,11 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Modos Aprender (te espera), Tocar (a tempo, con puntuación) y Escuchar; por manos; velocidad del 30 al 150 %; bucle de 2 o 4 compases.
 - Vista en cascada o en partitura, digitación automática, contador de tiempos y tres niveles de ayuda.
 - Entrenar: lectura de notas por notas guía, oído (repite la melodía), teoría respondiendo en el piano e improvisación.
-- Modo Estudiar: cada canción por secciones, manos separadas, despacio y luego a tempo.
+- Modo Estudiar: cada canción por secciones (escuchar, solo ritmo, manos separadas despacio, juntas a tempo).
+- Mapa de errores compás a compás con práctica dirigida de los compases difíciles.
+- Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa.
+- Partitura con armadura, compás, números de compás y alteraciones según la tonalidad.
+- Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
 - Banda de acompañamiento (batería, bajo y acordes) generada para cada canción.
 - Mis canciones: importa tus MIDI o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
 - Funciona sin conexión.
