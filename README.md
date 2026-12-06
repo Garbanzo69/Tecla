@@ -9,7 +9,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - 1.351 canciones libres (folk, infantiles, Navidad, clásica con sonatinas de Beethoven y mazurcas de Chopin, ragtime y corales de Bach), con 5 niveles de dificultad.
 - Modos Aprender (te espera), Tocar (a tempo, con puntuación) y Escuchar; por manos; velocidad del 30 al 150 %; bucle de 2 o 4 compases.
 - Vista en cascada o en partitura, digitación automática, contador de tiempos y tres niveles de ayuda.
-- Entrenar: lectura de notas por notas guía con repaso espaciado por cajas (Leitner) lectura por intervalos (método Faber) y lectura de acordes, contrarreloj de notas con récord, oído (repite la melodía y oído funcional tras una cadencia, en mayor y menor, y acordes mayores, menores y disminuidos de oído), ritmo con sílabas Kodály (ta, ti-ti, también en 3/4 y 6/8) y dictado rítmico, teoría respondiendo en el piano (también grados, círculo de quintas, inversiones y acordes con séptima con su cifrado), pedal sincopado e improvisación.
+- Entrenar: lectura de notas por notas guía con repaso espaciado por cajas (Leitner) lectura por intervalos (método Faber) y lectura de acordes, contrarreloj de notas con récord, oído (repite la melodía y oído funcional tras una cadencia, en mayor y menor, y acordes mayores, menores y disminuidos de oído), ritmo con sílabas Kodály (ta, ti-ti, también en 3/4 y 6/8) dictado rítmico y melódico, teoría respondiendo en el piano (también grados, círculo de quintas, inversiones y acordes con séptima con su cifrado), pedal sincopado e improvisación (libre o en pregunta y respuesta con la banda).
 - Modo Estudiar: cada canción por secciones (escuchar, solo ritmo, manos separadas despacio, juntas a tempo).
 - Mapa de errores compás a compás con práctica dirigida de los compases difíciles y escalones de tempo: cada vuelta limpia del bucle sube un 5 %.
 - Calentamiento de 1 minuto en la tonalidad de cada canción (cinco dedos y acordes I–V–I) antes de tocarla.
@@ -19,7 +19,9 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
 - Banda de acompañamiento (batería, bajo y acordes) generada para cada canción.
 - Mis canciones: importa tus MIDI o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
-- Perfil con gráfica de las dos últimas semanas (minutos y % de acierto).
+- Perfil con gráfica de las dos últimas semanas (minutos y % de acierto) y evolución de tus intentos en cada canción.
+- Antes de empezar, la cuenta atrás te dice dónde colocar cada mano y con qué dedo.
+- Biblioteca con filtros «a mi nivel» y «una mano / dos manos»; opción de letra grande.
 - Pedal izquierdo o central del piano para pausar y seguir.
 - Calibración del retardo del piano (MIDI y audio) para juzgar bien el ritmo.
 - Copia de seguridad del progreso para pasarlo del iPad a otro aparato.
