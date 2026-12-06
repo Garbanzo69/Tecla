@@ -4,6 +4,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 
 **Ábrela aquí:** https://garbanzo69.github.io/Tecla/
 
+- Dibujo de los números de los dedos y la postura en las primeras lecciones.
 - Curso adaptativo: prueba de nivel, ejercicios que se ajustan a tus estrellas, práctica diaria personalizada con repaso espaciado y tus notas débiles, tempo adaptativo y consejos tras cada intento.
 - 109 lecciones en 18 unidades, con teoría musical (intervalos, escalas, acordes, armaduras), lectura de partitura sin ayudas, técnica (Hanon, pentacordios en 12 tonalidades, cadencias) e improvisación con banda. Además: Do central, posiciones, ritmo, dos manos, sostenidos, escalas, acordes, arpegios, bajo Alberti, tonalidades menores y repertorio.
 - 1.502 canciones libres (folk, infantiles, Navidad, clásica con sonatinas de Beethoven y mazurcas de Chopin, ragtime y corales de Bach), con 5 niveles de dificultad.
@@ -16,6 +17,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Repaso espaciado de canciones: la práctica de hoy te propone repasar una canción justo antes de olvidarla.
 - Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa y nota de examen (notas, ritmo y continuidad).
 - Grábate: al terminar, escucha cómo ha sonado tu interpretación.
+- Salida MIDI: la app puede sonar por los altavoces de tu piano digital.
 - Sonido de piano de cola, piano eléctrico u órgano; «Seguir practicando» con tus últimas canciones; escucha un trozo de cada canción antes de abrirla; reverberación opcional.
 - Recuerda la velocidad y la mano de cada canción; confeti al conseguir ★★★ o tu objetivo diario; cuenta cuántas veces tocas cada canción (orden «Más tocadas»); pista con nota y dedo si te atascas en modo Aprender.
 - Informe de progreso en texto para tu profesor.
@@ -23,7 +25,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
 - Banda de acompañamiento (batería, bajo y acordes) generada para cada canción.
 - Mis canciones: importa tus MIDI o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
-- Perfil con mapa de teclas (las que más fallas en rojo), gráfica de las dos últimas semanas (minutos y % de acierto) y evolución de tus intentos en cada canción.
+- Perfil con mapa de teclas (las que más fallas en rojo, con ejercicio directo), gráfica de las dos últimas semanas (minutos y % de acierto) y evolución de tus intentos en cada canción.
 - Antes de empezar, la cuenta atrás te dice dónde colocar cada mano y con qué dedo.
 - Biblioteca con favoritas y filtros «a mi nivel» y «una mano / dos manos»; opción de letra grande.
 - Pedal izquierdo o central del piano para pausar y seguir.
