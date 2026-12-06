@@ -4,7 +4,8 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 
 **Ábrela aquí:** https://garbanzo69.github.io/Tecla/
 
-- Curso de 76 lecciones en 12 unidades: Do central, posiciones, ritmo, dos manos, sostenidos, escalas, acordes, arpegios, bajo Alberti, tonalidades menores y repertorio.
+- Curso adaptativo: prueba de nivel, ejercicios que se ajustan a tus estrellas, práctica diaria personalizada con repaso espaciado y tus notas débiles, tempo adaptativo y consejos tras cada intento.
+- 76 lecciones en 12 unidades: Do central, posiciones, ritmo, dos manos, sostenidos, escalas, acordes, arpegios, bajo Alberti, tonalidades menores y repertorio.
 - 1.336 canciones libres (folk, infantiles, Navidad, clásica, ragtime y corales de Bach), con 5 niveles de dificultad.
 - Modos Aprender (te espera), Tocar (a tempo, con puntuación) y Escuchar; por manos; velocidad del 30 al 150 %; bucle de 2 o 4 compases.
 - Vista en cascada o en partitura, números de dedos, nombres Do-Re-Mi.
