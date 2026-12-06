@@ -1,0 +1,22 @@
+# Tecla · aprende piano con tu teclado MIDI
+
+App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura) y tú las tocas en tu piano MIDI.
+
+**Ábrela aquí:** https://garbanzo69.github.io/Tecla/
+
+- Curso de 76 lecciones en 12 unidades: Do central, posiciones, ritmo, dos manos, sostenidos, escalas, acordes, arpegios, bajo Alberti, tonalidades menores y repertorio.
+- 1.336 canciones libres (folk, infantiles, Navidad, clásica, ragtime y corales de Bach), con 5 niveles de dificultad.
+- Modos Aprender (te espera), Tocar (a tempo, con puntuación) y Escuchar; por manos; velocidad del 30 al 150 %; bucle de 2 o 4 compases.
+- Vista en cascada o en partitura, números de dedos, nombres Do-Re-Mi.
+- Importa tus propios archivos MIDI. Funciona sin conexión.
+
+## Conectar el piano
+
+- **iPad:** conecta el piano por USB o Bluetooth MIDI, instala gratis *MIDIWeb Browser* (o *Web MIDI Browser*) y abre la dirección de arriba en esa app. Safari no tiene MIDI.
+- **Ordenador:** abre la dirección en Chrome o Edge y acepta el permiso de MIDI.
+
+## Créditos
+
+- Canciones: [Nottingham Music Database](https://github.com/jukedeck/nottingham-dataset) (GPL‑3; mano izquierda generada a partir de sus acordes), colección Essen y corales de Bach del corpus de [music21](https://github.com/cuthbertLab/music21), ediciones Humdrum de Craig Sapp ([Joplin](https://github.com/craigsapp/joplin), [Mozart](https://github.com/craigsapp/mozart-piano-sonatas), [Haydn](https://github.com/craigsapp/haydn-piano-sonatas), [Chopin](https://github.com/craigsapp/chopin-preludes), [Hummel](https://github.com/craigsapp/hummel-preludes)) y arreglos de [Sightread](https://github.com/sightread/sightread) (GPL‑3). Todas las obras son de dominio público. Uso personal y no comercial.
+- Sonido: Salamander Grand Piano de Alexander Holm (CC BY 3.0), vía [Tone.js audio](https://github.com/Tonejs/audio).
+- Detección de tono por micrófono basada en [PitchDetect](https://github.com/cwilso/PitchDetect).
