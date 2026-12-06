@@ -9,9 +9,10 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - 1.336 canciones libres (folk, infantiles, Navidad, clásica, ragtime y corales de Bach), con 5 niveles de dificultad.
 - Modos Aprender (te espera), Tocar (a tempo, con puntuación) y Escuchar; por manos; velocidad del 30 al 150 %; bucle de 2 o 4 compases.
 - Vista en cascada o en partitura, digitación automática, contador de tiempos y tres niveles de ayuda.
-- Entrenar: lectura de notas por notas guía con repaso espaciado por cajas (Leitner), oído (repite la melodía y oído funcional tras una cadencia), ritmo con sílabas Kodály (ta, ti-ti), teoría respondiendo en el piano (también grados y círculo de quintas), pedal sincopado e improvisación.
+- Entrenar: lectura de notas por notas guía con repaso espaciado por cajas (Leitner) y lectura por intervalos (método Faber), oído (repite la melodía y oído funcional tras una cadencia, en mayor y menor), ritmo con sílabas Kodály (ta, ti-ti, también en 3/4), teoría respondiendo en el piano (también grados y círculo de quintas), pedal sincopado e improvisación.
 - Modo Estudiar: cada canción por secciones (escuchar, solo ritmo, manos separadas despacio, juntas a tempo).
-- Mapa de errores compás a compás con práctica dirigida de los compases difíciles.
+- Mapa de errores compás a compás con práctica dirigida de los compases difíciles y escalones de tempo: cada vuelta limpia del bucle sube un 5 %.
+- Repaso espaciado de canciones: la práctica de hoy te propone repasar una canción justo antes de olvidarla.
 - Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa.
 - Partitura con armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
