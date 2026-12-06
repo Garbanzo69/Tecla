@@ -105,7 +105,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:7
 <nav class="tabs" role="tablist">
   <button class="tab" role="tab" data-t="curso" aria-selected="true">Curso</button>
   <button class="tab" role="tab" data-t="songs" aria-selected="false">Canciones <small id="tabN"></small></button>
-  <button class="tab" role="tab" data-t="mine" aria-selected="false">Mis MIDI</button>
+  <button class="tab" role="tab" data-t="mine" aria-selected="false">Mis canciones</button>
 </nav>
 
 <section id="t-curso">
@@ -165,7 +165,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:7
 </section>
 
 <section id="t-mine" class="hide">
-  <p style="margin-top:0"><label class="btn pri" for="file">Importar archivos MIDI</label> <span class="count">Puedes elegir varios a la vez; se guardan en este navegador.</span> <input type="file" id="file" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" multiple class="hide"></p>
+  <p style="margin-top:0"><label class="btn pri" for="file">Importar canciones</label> <span class="count">Archivos MIDI o paquetes <b>.tecla.json</b> que te prepare Claude. Puedes elegir varios a la vez. Se guardan solo en este dispositivo y no se publican.</span> <input type="file" id="file" accept=".mid,.midi,.kar,.json,audio/midi,audio/x-midi,application/json" multiple class="hide"></p>
   <div id="mgrid"></div>
 </section>
 
@@ -333,7 +333,7 @@ function finish(s){s.notes.sort((a,b)=>a.t-b.t||a.m-b.m);let lo=127,hi=0,end=0,f
 function dec(a,h,bpm,out){const k=60/bpm/24;let t=0;for(let i=0;i<a.length;i+=3){t+=a[i];const d=a[i+1]*k;out.push({m:a[i+2],t:t*k,d:Math.max(0.08,d-Math.min(0.05,d*0.12)),h,f:0})}}
 async function getSong(id){if(cache[id])return cache[id];const c=byId[id];
   if(c){await loadPack(c.p);const[b,bar,bu,pk,R,L]=PACKS[c.p][id];const notes=[];dec(R,'R',b,notes);dec(L,'L',b,notes);return cache[id]=finish({id,title:c.t,comp:c.c,lv:c.lv,bpm:b,bar,bu,pk,g0:0,notes})}
-  const u=mine.find(x=>x.id===id);if(u)return cache[id]=finish({id,title:u.title,comp:'MIDI importado',lv:0,bpm:u.bpm,bar:u.bpb,bu:1,pk:0,g0:u.g0,notes:u.n.map(a=>({m:a[0],t:a[1],d:a[2],h:a[3]?'L':'R',f:0}))});
+  const u=mine.find(x=>x.id===id);if(u)return cache[id]=finish({id,title:u.title,comp:u.comp||'MIDI importado',lv:u.lv||0,bpm:u.bpm,bar:u.bar||u.bpb,bu:u.bu||1,pk:u.pk||0,g0:u.g0,notes:u.n.map(a=>({m:a[0],t:a[1],d:a[2],h:a[3]?'L':'R',f:0}))});
   throw Error('Canción no encontrada')}
 
 /* ---------- exercise generators ---------- */
@@ -764,7 +764,7 @@ $('#fLv').onclick=e=>{const b=e.target.closest('[data-lv]');if(b){F.lv=+b.datase
 $('#fCol').onclick=e=>{const b=e.target.closest('[data-col]');if(b){F.col=b.dataset.col;renderSongs()}};
 $('#moreB').onclick=()=>{F.n+=48;renderSongs(true)};
 for(const g of['#sgrid','#mgrid'])$(g).addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){const id=d.dataset.del;mine=mine.filter(u=>u.id!==id);delete cache[id];IDB.del(id).catch(()=>store.set('mine',mine));renderMine();return}const b=e.target.closest('.song');if(b)openSong(b.dataset.id)});
-function renderMine(){const best=store.get('best',{});$('#mgrid').innerHTML=mine.length?'<div class="grid">'+mine.map(u=>card({i:u.id,t:u.title,c:u.sub,lv:0,h:2,s:u.s||0,u:1},best)).join('')+'</div>':'<div class="empty">Importa un archivo .mid o arrástralo a la página. Las partes se separan solas en mano derecha e izquierda.</div>'}
+function renderMine(){const best=store.get('best',{});$('#mgrid').innerHTML=mine.length?'<div class="grid">'+mine.map(u=>card({i:u.id,t:u.title,c:u.sub,lv:u.lv||0,h:u.n.some(a=>a[3])?2:1,s:u.s||0,u:1},best)).join('')+'</div>':'<div class="empty">Importa un archivo .mid o arrástralo a la página. Las partes se separan solas en mano derecha e izquierda.</div>'}
 $('#rand').onclick=()=>{const p=lprog();const done=LESSONS.filter(l=>lesStars(l,p)).length;const lv=done<10?1:done<25?2:done<45?3:4;const l=CAT.filter(c=>c.lv===lv);openSong(l[Math.floor(Math.random()*l.length)].i)};
 
 /* settings */
@@ -853,8 +853,13 @@ function parseMidi(buf){const d=new DataView(buf),L=d.byteLength;let p=0;const s
 async function importFile(f,k){const r=parseMidi(await f.arrayBuffer());const title=f.name.replace(/\.(mid|midi|kar)$/i,'').replace(/[_-]+/g,' ').trim()||'Mi MIDI';let end=0;r.notes.forEach(n=>end=Math.max(end,n.t+n.d));
   const u={id:'u'+Date.now()+'-'+k,title,sub:r.notes.length+' notas · MIDI importado',bpm:r.bpm,bpb:r.bpb,g0:+r.g0.toFixed(3),s:Math.round(end),n:r.notes.map(n=>[n.m,+n.t.toFixed(3),+n.d.toFixed(3),n.h==='L'?1:0])};
   mine.unshift(u);try{await IDB.put(u)}catch(e){if(!store.set('mine',mine))toast('No cabe guardado en este navegador: podrás tocarla solo ahora.')}return u}
-async function importFiles(list){const fs=[...list].filter(f=>/\.(mid|midi|kar)$/i.test(f.name)||/midi/.test(f.type));if(!fs.length){toast('Elige archivos .mid');return}
-  let ok=0,bad=0,lastU=null;for(let k=0;k<fs.length;k++){try{lastU=await importFile(fs[k],k);ok++}catch(e){bad++}}
+const lvOf=x=>x<3.2?1:x<6?2:x<9.5?3:x<14?4:5;
+async function importPack(f,k){const j=JSON.parse(await f.text());if(!j||j.tecla!==1||!Array.isArray(j.songs))throw Error('No es un paquete de Tecla');const out=[];
+  for(const [i,sg] of j.songs.entries()){const q=60/sg.b/24,n=[];let end=0;for(const[h,a] of[[0,sg.R||[]],[1,sg.L||[]]]){let t=0;for(let x=0;x<a.length;x+=3){t+=a[x];const tt=t*q,d=a[x+1]*q;n.push([a[x+2],+tt.toFixed(3),+d.toFixed(3),h]);end=Math.max(end,tt+d)}}
+    n.sort((a,b)=>a[1]-b[1]);const u={id:'u'+Date.now()+'-'+k+'-'+i,title:String(sg.t||'Canción'),comp:String(sg.c||''),sub:String(sg.c||'Paquete Tecla'),lv:sg.x!=null?lvOf(sg.x):0,bpm:sg.b,bar:sg.bar||4,bu:sg.bu||1,pk:sg.pk||0,g0:0,s:Math.round(end),n};
+    mine.unshift(u);try{await IDB.put(u)}catch(e){store.set('mine',mine)}out.push(u)}return out}
+async function importFiles(list){const fs=[...list].filter(f=>/\.(mid|midi|kar|json)$/i.test(f.name)||/midi|json/.test(f.type));if(!fs.length){toast('Elige archivos .mid o .tecla.json');return}
+  let ok=0,bad=0,lastU=null;for(let k=0;k<fs.length;k++){try{if(/\.json$/i.test(fs[k].name)||/json/.test(fs[k].type)){const us=await importPack(fs[k],k);ok+=us.length;lastU=us[0]}else{lastU=await importFile(fs[k],k);ok++}}catch(e){bad++}}
   renderMine();showTab('mine');if(ok===1&&!bad)openSong(lastU.id);else toast(ok+' canciones importadas'+(bad?' · '+bad+' archivos no se pudieron leer':''))}
 $('#file').onchange=e=>{if(e.target.files.length)importFiles(e.target.files);e.target.value=''};
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files)});
