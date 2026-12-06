@@ -5,7 +5,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 **Ábrela aquí:** https://garbanzo69.github.io/Tecla/
 
 - Curso adaptativo: prueba de nivel, ejercicios que se ajustan a tus estrellas, práctica diaria personalizada con repaso espaciado y tus notas débiles, tempo adaptativo y consejos tras cada intento.
-- 98 lecciones en 17 unidades, con teoría musical (intervalos, escalas, acordes, armaduras), lectura de partitura sin ayudas, técnica (Hanon, pentacordios en 12 tonalidades, cadencias) e improvisación con banda. Además: Do central, posiciones, ritmo, dos manos, sostenidos, escalas, acordes, arpegios, bajo Alberti, tonalidades menores y repertorio.
+- 109 lecciones en 18 unidades, con teoría musical (intervalos, escalas, acordes, armaduras), lectura de partitura sin ayudas, técnica (Hanon, pentacordios en 12 tonalidades, cadencias) e improvisación con banda. Además: Do central, posiciones, ritmo, dos manos, sostenidos, escalas, acordes, arpegios, bajo Alberti, tonalidades menores y repertorio.
 - 1.502 canciones libres (folk, infantiles, Navidad, clásica con sonatinas de Beethoven y mazurcas de Chopin, ragtime y corales de Bach), con 5 niveles de dificultad.
 - Modos Aprender (te espera), Tocar (a tempo, con puntuación) y Escuchar; por manos; velocidad del 30 al 150 %; bucle de 2 o 4 compases.
 - Vista en cascada o en partitura, digitación automática, contador de tiempos y tres niveles de ayuda.
@@ -14,7 +14,9 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Mapa de errores compás a compás con práctica dirigida de los compases difíciles y escalones de tempo: cada vuelta limpia del bucle sube un 5 %.
 - Calentamiento de 1 minuto en la tonalidad de cada canción (cinco dedos y acordes I–V–I) antes de tocarla.
 - Repaso espaciado de canciones: la práctica de hoy te propone repasar una canción justo antes de olvidarla.
-- Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa.
+- Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa y nota de examen (notas, ritmo y continuidad).
+- Grábate: al terminar, escucha cómo ha sonado tu interpretación.
+- Informe de progreso en texto para tu profesor.
 - Partitura con dinámicas (p, mf, f…) cuando la fuente las trae, armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
 - Banda de acompañamiento (batería, bajo y acordes) generada para cada canción.
