@@ -17,13 +17,13 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa y nota de examen (notas, ritmo y continuidad).
 - Grábate: al terminar, escucha cómo ha sonado tu interpretación.
 - Sonido de piano de cola, piano eléctrico u órgano; «Seguir practicando» con tus últimas canciones; escucha un trozo de cada canción antes de abrirla; reverberación opcional.
-- Recuerda la velocidad y la mano de cada canción; confeti al conseguir ★★★ o tu objetivo diario.
+- Recuerda la velocidad y la mano de cada canción; confeti al conseguir ★★★ o tu objetivo diario; cuenta cuántas veces tocas cada canción (orden «Más tocadas»); pista con nota y dedo si te atascas en modo Aprender.
 - Informe de progreso en texto para tu profesor.
 - Partitura con dinámicas (p, mf, f…) cuando la fuente las trae, armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
 - Banda de acompañamiento (batería, bajo y acordes) generada para cada canción.
 - Mis canciones: importa tus MIDI o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
-- Perfil con gráfica de las dos últimas semanas (minutos y % de acierto) y evolución de tus intentos en cada canción.
+- Perfil con mapa de teclas (las que más fallas en rojo), gráfica de las dos últimas semanas (minutos y % de acierto) y evolución de tus intentos en cada canción.
 - Antes de empezar, la cuenta atrás te dice dónde colocar cada mano y con qué dedo.
 - Biblioteca con favoritas y filtros «a mi nivel» y «una mano / dos manos»; opción de letra grande.
 - Pedal izquierdo o central del piano para pausar y seguir.
