@@ -412,7 +412,7 @@ function autoFinger(s){for(const h of['R','L']){const G=[];for(const n of s.note
     const a=h==='R'?ns[k-1]:ns[0];anc={m:a.m,f:a.f,e:a.t+a.d}}
   flush()}return s}
 async function getSong(id){if(cache[id])return cache[id];const c=byId[id];
-  if(c){await loadPack(c.p);const[b,bar,bu,pk,R,L,DY]=PACKS[c.p][id];const notes=[];dec(R,'R',b,notes);dec(L,'L',b,notes);return cache[id]=autoFinger(finish({id,title:c.t,comp:c.c,lv:c.lv,bpm:b,bar,bu,pk,g0:0,notes,dy:(DY||[]).map(([t,v])=>({t:t*60/b/24,v}))}))}
+  if(c){await loadPack(c.p);const[b,bar,bu,pk,R,L,DY,AR]=PACKS[c.p][id];const notes=[];dec(R,'R',b,notes);dec(L,'L',b,notes);if(AR&&AR.length){const A=new Map(AR.map(([t,m,c2])=>[t+':'+m,c2])),k=b/60*24;for(const n of notes){const v=A.get(Math.round(n.t*k)+':'+n.m);if(v)n.art=v}}return cache[id]=autoFinger(finish({id,title:c.t,comp:c.c,lv:c.lv,bpm:b,bar,bu,pk,g0:0,notes,dy:(DY||[]).map(([t,v])=>({t:t*60/b/24,v}))}))}
   const u=mine.find(x=>x.id===id);if(u)return cache[id]=autoFinger(finish({id,title:u.title,comp:u.comp||'MIDI importado',lv:u.lv||0,bpm:u.bpm,bar:u.bar||u.bpb,bu:u.bu||1,pk:u.pk||0,g0:u.g0,notes:u.n.map(a=>({m:a[0],t:a[1],d:a[2],h:a[3]?'L':'R',f:0,art:a[4]||0})),sl:(u.sl||[]).map(([a,b,h,m1,m2])=>({a,b,h:h?'L':'R',m1,m2})),dy:(u.dy||[]).map(([t,v])=>({t,v})),hp:(u.hp||[]).map(([k,a,b])=>({k,a,b}))}));
   throw Error('Canción no encontrada')}
 
@@ -1015,6 +1015,7 @@ function dailyPlan(){const id='daily-'+dkey(new Date()),saved=store.get('plan',n
   items.push(R>=3?{n:'Primera vista',sight:1}:{n:'Lectura rápida',trainer:'read',lv:ST.readLv||0});const tps=[['interval','intervalos'],['chord','acordes'],['scale','escalas'],['degree','grados'],['fifths','círculo de quintas']],tp=tps[Math.floor(sd/4)%5],rot=[{n:'Oído: repite la melodía',trainer:'ear',lv:ST.earLv||0},{n:'Oído funcional',trainer:'fet',lv:ST.fetLv||0},{n:'Ritmo con sílabas',trainer:'rhy',lv:ST.rhyLv||0},{n:'Teoría: '+tp[1],trainer:'theory',topic:tp[0],lv:R>6?1:0}],ch=rot[sd%4];items.push(ch);
   if(ch.trainer!=='rhy'&&(ST.plays||0)>5&&Math.abs(ST.tim||0)>0.06)items.push({n:'Ritmo: '+(ST.tim>0?'vas un poco tarde':'te adelantas')+', practica el pulso',trainer:'rhy',lv:Math.max(0,(ST.rhyLv||0)-1)});
   const ds=dueSong();if(ds)items.push({song:ds,n:'Repasa antes de olvidarla: '+byId[ds].t});
+  {const best=store.get('best',{}),um=mine.filter(u=>!(best[u.id]&&best[u.id].s>=3));if(um.length){const u=um[sd%um.length];items.push({song:u.id,n:'De tus canciones: '+u.title})}}
   const rs=recSongs(1)[0];if(rs&&rs.i!==ds)items.push({song:rs.i,n:'Canción para ti: '+rs.t});
   items.forEach((it,i)=>{if(it.seed==null)it.seed=hash(id+':'+i)});const plan={id,items};store.set('plan',plan);return plan}
 function dailyLesson(){const pl=dailyPlan();return{id:pl.id,t:'Tu práctica de hoy',no:'Hoy',u:-1,daily:true,items:pl.items,d:'Unos 10 minutos hechos para ti: calentamiento, '+(pl.items.some(x=>/difíciles/.test(x.n))?'las notas que más fallas, ':'')+(pl.items.some(x=>x.rev)?'un repaso de algo que aprendiste, ':'')+(pl.items.some(x=>/olvidarla/.test(x.n||''))?'una canción que ya sabías, justo cuando empezabas a olvidarla, ':'')+'algo nuevo y una canción a tu nivel.'}}

@@ -22,7 +22,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Sonido de piano de cola, piano eléctrico u órgano; «Seguir practicando» con tus últimas canciones; escucha un trozo de cada canción antes de abrirla; reverberación opcional.
 - Recuerda la velocidad y la mano de cada canción; confeti al conseguir ★★★ o tu objetivo diario; cuenta cuántas veces tocas cada canción (orden «Más tocadas»); pista con nota y dedo si te atascas en modo Aprender.
 - Informe de progreso en texto para tu profesor.
-- Partitura con dinámicas (p, mf, f…) cuando la fuente las trae, armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
+- Partitura con dinámicas (p, mf, f…), picados y acentos cuando la fuente los trae, armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
 - Banda de acompañamiento (batería, bajo y acordes) generada para cada canción.
 - Mis canciones: importa tus MIDI, MusicXML (.musicxml / .mxl, por ejemplo exportados desde MuseScore, con sus dinámicas, reguladores, ligaduras de expresión, picados y acentos; nivel y digitación automáticos; renombrar o intercambiar manos) o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
