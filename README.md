@@ -16,7 +16,8 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Calentamiento de 1 minuto en la tonalidad de cada canción (cinco dedos y acordes I–V–I) antes de tocarla.
 - Repaso espaciado de canciones: la práctica de hoy te propone repasar una canción justo antes de olvidarla.
 - Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa y nota de examen (notas, ritmo y continuidad).
-- Grábate: al terminar, escucha cómo ha sonado tu interpretación.
+- Grábate: al terminar, escucha cómo ha sonado tu interpretación o guárdala como archivo MIDI.
+- Modo memoria (solo ves el tiempo que tocas) y transporte de tonalidad de cada canción.
 - Salida MIDI: la app puede sonar por los altavoces de tu piano digital.
 - Sonido de piano de cola, piano eléctrico u órgano; «Seguir practicando» con tus últimas canciones; escucha un trozo de cada canción antes de abrirla; reverberación opcional.
 - Recuerda la velocidad y la mano de cada canción; confeti al conseguir ★★★ o tu objetivo diario; cuenta cuántas veces tocas cada canción (orden «Más tocadas»); pista con nota y dedo si te atascas en modo Aprender.
