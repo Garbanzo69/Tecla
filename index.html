@@ -800,7 +800,7 @@ function drawRest(c,x,ym,v,full,sp){if(full||v>=4){c.fillRect(x-sp*.6,ym-sp,sp*1
   c.arc(x-sp*.25,ym-sp*.55,sp*.22,0,7);c.fill();c.beginPath();c.moveTo(x-sp*.1,ym-sp*.45);c.quadraticCurveTo(x+sp*.25,ym-sp*.45,x+sp*.4,ym-sp*.8);c.lineTo(x-sp*.15,ym+sp*.9);c.stroke()}
 function timeSig(s){if(s.bu===1.5)return[Math.round(s.bar*2),8];if(Math.abs(s.bar-Math.round(s.bar))>1e-6)return[Math.round(s.bar*2),8];return[s.bar,4]}
 function drawSheet(c,hy,N,now){const s=S.song;if(!s.ks)s.ks=keySig(s);const KS=s.ks,top=54,area=hy-top-8,z=cfg.zoom||1,sp=Math.max(7,Math.min(15*z,area/(z>1?17:19))),mid=top+area/2,tB=mid-sp*1.6,bT=mid+sp*1.6,bB=bT+sp*4,ink='rgba('+PAL.i+',';
-  const nk=Math.abs(KS.n),lx=74+nk*sp*1.05+sp*2.8,x0=Math.max(lx+60,W*0.24),pps=sp*5.4/spq(),q=spq(),o=s.g0+s.pk*q,barS=s.bar*q;
+  const nk=Math.abs(KS.n),c0=Math.max(74,20+sp*3.7),lx=c0+nk*sp*1.05+sp*2.8,x0=Math.max(lx+60,W*0.24),pps=sp*5.4/spq(),q=spq(),o=s.g0+s.pk*q,barS=s.bar*q;
   const yOf=(m,h)=>{const L=KS.flat?FLL:SL,dn=(Math.floor(m/12)-1)*7+L[m%12];return h==='R'?{y:tB-(dn-30)*sp/2,dn,st:'T'}:{y:bB-(dn-18)*sp/2,dn,st:'B'}};
   c.fillStyle=ink+'.4)';for(let i=0;i<5;i++){c.fillRect(16,tB-i*sp,W-26,1);c.fillRect(16,bT+i*sp,W-26,1)}
   const tA=S.t-(x0-lx)/pps,tZ=S.t+(W-x0)/pps;c.font='500 11px Lexend,system-ui,sans-serif';c.textAlign='left';c.textBaseline='alphabetic';
@@ -843,8 +843,8 @@ function drawSheet(c,hy,N,now){const s=S.song;if(!s.ks)s.ks=keySig(s);const KS=s
   c.font=Math.round(sp*3.3)+'px "Apple Symbols","Noto Music","Segoe UI Symbol",serif';c.fillText('𝄢',22,bT+sp*2.6);
   c.fillRect(16,tB-4*sp,2,bB-tB+4*sp);
   c.font=Math.round(sp*1.6)+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
-  for(let i=0;i<nk;i++){const dn=KS.n>0?SHP[i]:FLP[i],x=74+i*sp*1.05,gl=KS.n>0?'♯':'♭';c.fillText(gl,x,tB-(dn-30)*sp/2);c.fillText(gl,x,bB-(dn-32)*sp/2)}
-  const[tn,td]=timeSig(s),tx=74+nk*sp*1.05+sp*1.1;c.font='700 '+Math.round(sp*1.9)+'px Georgia,serif';
+  for(let i=0;i<nk;i++){const dn=KS.n>0?SHP[i]:FLP[i],x=c0+i*sp*1.05,gl=KS.n>0?'♯':'♭';c.fillText(gl,x,tB-(dn-30)*sp/2);c.fillText(gl,x,bB-(dn-32)*sp/2)}
+  const[tn,td]=timeSig(s),tx=c0+nk*sp*1.05+sp*1.1;c.font='700 '+Math.round(sp*1.9)+'px Georgia,serif';
   for(const[y1,y2]of[[tB-3*sp,tB-sp],[bT+sp,bT+3*sp]]){c.fillText(String(tn),tx,y1);c.fillText(String(td),tx,y2)}
   c.fillStyle='#b3283b';c.fillRect(x0-1,tB-5*sp,3,bB-tB+6*sp)}
 function firstNotes(){const N=S.song&&S.song.notes;if(!N)return[];const out=[];for(const h of['R','L']){let t0=null;for(let i=lb(N,S.t-0.01);i<N.length;i++){const n=N[i];if(n.h!==h||!active(n)||n.skip)continue;if(t0==null)t0=n.t;if(n.t>t0+0.05)break;out.push(n)}}return out}
@@ -1226,6 +1226,10 @@ cv.addEventListener('pointerdown',e=>{audio();const m=keyAt(...pos(e));if(m==nul
 cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const m=keyAt(...pos(e)),o=ptr.get(e.pointerId);if(m===o)return;noteOff(o);if(m==null){ptr.delete(e.pointerId);return}ptr.set(e.pointerId,m);noteOn(m,90,'touch')});
 const up=e=>{if(!ptr.has(e.pointerId))return;noteOff(ptr.get(e.pointerId));ptr.delete(e.pointerId)};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+const pz=new Map();let pz0=null;
+cv.addEventListener('pointerdown',e=>{if(cfg.view!=='sheet'||S.trainer)return;const p=pos(e);if(keyAt(...p)!=null)return;pz.set(e.pointerId,p);if(pz.size===2){const[a,b]=[...pz.values()];pz0={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:cfg.zoom||1}}});
+cv.addEventListener('pointermove',e=>{if(!pz.has(e.pointerId))return;pz.set(e.pointerId,pos(e));if(pz0&&pz.size===2){const[a,b]=[...pz.values()];cfg.zoom=Math.round(Math.max(.7,Math.min(1.8,pz0.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pz0.d))*20)/20}});
+const pzUp=e=>{if(!pz.delete(e.pointerId))return;if(pz0&&pz.size<2){pz0=null;saveCfg();segs()}};cv.addEventListener('pointerup',pzUp);cv.addEventListener('pointercancel',pzUp);
 
 /* computer keyboard */
 const KB='awsedftgyhujkolp;';let oct=60;const held={};
