@@ -816,8 +816,8 @@ function drawSheet(c,hy,N,now){const s=S.song;if(!s.ks)s.ks=keySig(s);const KS=s
     for(const r of s.rests[h]){if(r.t<tA-2||r.t>tZ)continue;const x=x0+(r.t-S.t)*pps+(r.full?barS*pps/2:sp*.9);drawRest(c,x,ym,r.v,r.full,sp)}}
   const mw=S.memo?S.t+q*[0,2.05,1.05,0.05][S.memo]:1e9;for(let i=lb(N,tA-8);i<N.length;i++){const n=N[i];if(n.t>tZ)break;const x=x0+(n.t-S.t)*pps;if(x+n.d*pps<lx-10)continue;if(n.t>mw&&(active(n)||S.mode==='listen'))continue;
     const{y,dn,st}=yOf(n.m,n.h),act=active(n)||S.mode==='listen',QL=n.D!=null?n.D:(n.d+0.06)/q,cur=g&&g.n.includes(n)&&!n.hit&&aid!=='read';
-    const col=n.hit?'#7fdc6a':n.miss?'#ff5a5a':cur?COL[n.h]:act?PAL.fg:'#77717f';
-    c.fillStyle=COL[n.h];c.globalAlpha=act?.22:.1;rr(c,x,y-sp*.32,Math.max(4,n.d*pps),sp*.64,sp*.32);c.fill();c.globalAlpha=cur?pulse:act?1:.6;
+    const nc=cfg.ncol==='note'?BWC[n.m%12]:null,col=n.hit?'#7fdc6a':n.miss?'#ff5a5a':cur?(nc||COL[n.h]):act?(nc||PAL.fg):'#77717f';
+    c.fillStyle=nc||COL[n.h];c.globalAlpha=act?.22:.1;rr(c,x,y-sp*.32,Math.max(4,n.d*pps),sp*.64,sp*.32);c.fill();c.globalAlpha=cur?pulse:act?1:.6;
     c.strokeStyle=col;c.fillStyle=col;c.lineWidth=1.4;
     const bi=Math.floor((n.t-o)/barS+1e-3),tb=o+(bi+1)*barS,split=n.t>=o-1e-3&&n.t+QL*q>tb+0.12*q&&n.t<tb-0.06*q,qlA=split?(tb-n.t)/q:QL;
     const head=(hx,ql,tt)=>{const L1=st==='T'?[28,40]:[16,28];for(let L=L1[0];L>=dn;L-=2){const yy=st==='T'?tB-(L-30)*sp/2:bB-(L-18)*sp/2;c.fillRect(hx-sp*.95,yy,sp*1.9,1.2)}
