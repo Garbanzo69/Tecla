@@ -195,7 +195,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:7
 </section>
 
 <section id="t-mine" class="hide">
-  <p style="margin-top:0"><label class="btn pri" for="file">Importar canciones</label> <span class="count">Archivos MIDI o paquetes <b>.tecla.json</b> que te prepare Claude. Puedes elegir varios a la vez. Se guardan solo en este dispositivo y no se publican.</span> <input type="file" id="file" accept=".mid,.midi,.kar,.json,.mp3,.m4a,.wav,.aac,audio/*,application/json" multiple class="hide"></p>
+  <p style="margin-top:0"><label class="btn pri" for="file">Importar canciones</label> <span class="count">Archivos MIDI o paquetes <b>.tecla.json</b> que te prepare Claude. Puedes elegir varios a la vez. Se guardan solo en este dispositivo y no se publican.</span> <input type="file" id="file" accept=".mid,.midi,.kar,.json,.musicxml,.xml,.mxl,.mp3,.m4a,.wav,.aac,audio/*,application/json" multiple class="hide"></p>
   <div id="mgrid"></div>
 </section>
 
@@ -750,7 +750,7 @@ function drawFall(c,hy,N){const span=2.6*S.speed,pps=hy/span;
   if(S.loop){const ya=hy-(S.loop.a-S.t)*pps,yb=hy-(S.loop.b-S.t)*pps;c.fillStyle='rgba(227,169,28,.08)';c.fillRect(0,yb,W,ya-yb);c.fillStyle='#e3a91c';c.fillRect(0,yb,W,2)}
   if(S.song.dy&&S.song.dy.length){c.save();c.font='italic 700 18px Georgia,serif';c.fillStyle='rgba(227,169,28,.85)';c.textAlign='left';c.textBaseline='middle';for(const d of S.song.dy){const y=hy-(d.t-S.t)*pps;if(y<20||y>hy-4)continue;c.fillText(d.v,8,y)}c.restore()}
   c.save();c.beginPath();c.rect(0,0,W,hy);c.clip();c.textAlign='center';c.textBaseline='bottom';
-  const mw=S.memo?S.t+spq()*1.05:1e9;for(let i=lb(N,S.t-15);i<N.length;i++){const n=N[i];if(n.t>S.t+span)break;const e=n.t+n.d;if(e<S.t-0.05)continue;const k=K.kx[n.m];if(!k)continue;if(n.t>mw&&active(n))continue;
+  const mw=S.memo?S.t+spq()*[0,2.05,1.05,0.05][S.memo]:1e9;for(let i=lb(N,S.t-15);i<N.length;i++){const n=N[i];if(n.t>S.t+span)break;const e=n.t+n.d;if(e<S.t-0.05)continue;const k=K.kx[n.m];if(!k)continue;if(n.t>mw&&active(n))continue;
     const yb=hy-(n.t-S.t)*pps,h=Math.max(8,n.d*pps-2),x=k.x+(k.b?1:3),w=k.w-(k.b?2:6),act=active(n);
     c.globalAlpha=n.miss?.55:(act||S.mode==='listen')?1:.35;c.fillStyle=n.hit?'#7fdc6a':n.miss?'#ff5a5a':COL[n.h];rr(c,x,yb-h,w,h,Math.min(7,w/3));c.fill();
     c.fillStyle='rgba(255,255,255,.28)';c.fillRect(x+3,yb-h+2,Math.max(0,w-6),2);
@@ -792,7 +792,7 @@ function drawSheet(c,hy,N,now){const s=S.song;if(!s.ks)s.ks=keySig(s);const KS=s
   const g=S.mode==='learn'&&S.groups[S.gi],pulse=0.55+0.45*Math.sin(now*0.008),aid=aidNow(),grp={};
   if(!s.rests)s.rests=computeRests(s);for(const h of['R','L']){const ym=h==='R'?tB-2*sp:bT+2*sp,on=S.mode==='listen'||S.hands==='B'||S.hands===h;c.fillStyle=c.strokeStyle=ink+(on?'.75)':'.35)');
     for(const r of s.rests[h]){if(r.t<tA-2||r.t>tZ)continue;const x=x0+(r.t-S.t)*pps+(r.full?barS*pps/2:sp*.9);drawRest(c,x,ym,r.v,r.full,sp)}}
-  const mw=S.memo?S.t+q*1.05:1e9;for(let i=lb(N,tA-8);i<N.length;i++){const n=N[i];if(n.t>tZ)break;const x=x0+(n.t-S.t)*pps;if(x+n.d*pps<lx-10)continue;if(n.t>mw&&(active(n)||S.mode==='listen'))continue;
+  const mw=S.memo?S.t+q*[0,2.05,1.05,0.05][S.memo]:1e9;for(let i=lb(N,tA-8);i<N.length;i++){const n=N[i];if(n.t>tZ)break;const x=x0+(n.t-S.t)*pps;if(x+n.d*pps<lx-10)continue;if(n.t>mw&&(active(n)||S.mode==='listen'))continue;
     const{y,dn,st}=yOf(n.m,n.h),act=active(n)||S.mode==='listen',QL=n.D!=null?n.D:(n.d+0.06)/q,cur=g&&g.n.includes(n)&&!n.hit&&aid!=='read';
     const col=n.hit?'#7fdc6a':n.miss?'#ff5a5a':cur?COL[n.h]:act?'#f1ede4':'#77717f';
     c.fillStyle=COL[n.h];c.globalAlpha=act?.22:.1;rr(c,x,y-sp*.32,Math.max(4,n.d*pps),sp*.64,sp*.32);c.fill();c.globalAlpha=cur?pulse:act?1:.6;
@@ -915,26 +915,26 @@ function openPiece(s,o={}){S.song=s;S.id=s.id;S.ctx=o.ctx||null;$('#ttl').textCo
   const mem=!s.ex&&!o.ctx&&store.get('mem',{})[s.id];S.speed=o.speed||(mem&&mem.sp)||(s.lv>=4?0.6:s.lv===3?0.8:1);S.maxSp=Math.max(1,S.speed);if(mem&&!o.h&&mem.h&&(mem.h!=='B'||(s.hasL&&s.hasR)))o={...o,h:mem.h};$('#spd').value=S.speed;spdOut();
   const played=!!store.get('best',{})[s.id];S.hands=o.h&&(o.h!=='B'||(s.hasL&&s.hasR))?(o.h==='L'&&!s.hasL?'R':o.h):(s.hasR?(s.hasL&&s.lv>=3&&played?'B':'R'):'L');S.mode=o.mode||'learn';segs();
   if(!o.h&&!s.ex&&!o.ctx&&s.hasL&&s.hasR&&!played&&s.lv>=3)setTimeout(()=>toast('Primera vez con esta pieza: empieza con la derecha sola, luego la izquierda y al final «Ambas». Trocear así es más rápido que intentarlo todo junto.'),900);
-  S.band=buildBand(s);S.bi=0;loadBack(s.id);if(o.sheet){S.viewOv='sheet';S.aidOv='read'}
+  S.band=buildBand(s);S.bi=0;loadBack(s.id);if(mem&&mem.tr)setTimeout(()=>{if(S.song===s)transpose(mem.tr)},60);if(o.sheet){S.viewOv='sheet';S.aidOv='read'}
   {const b=(store.get('best',{})[s.id]||{}).s||0,lr=o.ctx?((lprog()[o.ctx.l.id]||{})[o.ctx.idx]||0):0,m=Math.max(b,lr);S.aidAuto=s.ex?'full':m>=3?'read':m>=2?'less':'full';if(!o.sheet&&cfg.aid==='auto'&&S.aidAuto!=='full')toast(S.aidAuto==='read'?'Ya la dominas: ayudas retiradas, ¡lee!':'Ayudas reducidas: ya no verás los nombres de las notas')}
   $('#load').classList.add('hide');layout();restart(S.mode==='learn')}
-async function openSong(id,o={}){S.after=null;S.memo=false;{const tb=document.getElementById('trB');if(tb)tb.textContent='Tono 0'}{const cs=cache[id];if(cs&&cs.tr){for(const n of cs.notes)n.m-=cs.tr;cs.lo-=cs.tr;cs.hi-=cs.tr;cs.tr=0;cs.ks=null}}const mb=document.getElementById('memB');if(mb)mb.setAttribute('aria-pressed','false');if(window.PV&&PV.t){PV.t.forEach(clearTimeout);PV.t=[];PV.id=null}if(byId[id]){const rc=store.get('recent',[]).filter(x=>x!==id);rc.unshift(id);store.set('recent',rc.slice(0,8))}audio();showPlayer();$('#load').classList.remove('hide');S.song=null;$('#ttl').textContent='';
+async function openSong(id,o={}){S.after=null;S.memo=0;{const mb0=document.getElementById('memB');if(mb0)mb0.textContent='Memoria'}{const tb=document.getElementById('trB');if(tb)tb.textContent='Tono 0'}{const cs=cache[id];if(cs&&cs.tr){for(const n of cs.notes)n.m-=cs.tr;cs.lo-=cs.tr;cs.hi-=cs.tr;cs.tr=0;cs.ks=null}}const mb=document.getElementById('memB');if(mb)mb.setAttribute('aria-pressed','false');if(window.PV&&PV.t){PV.t.forEach(clearTimeout);PV.t=[];PV.id=null}if(byId[id]){const rc=store.get('recent',[]).filter(x=>x!==id);rc.unshift(id);store.set('recent',rc.slice(0,8))}audio();showPlayer();$('#load').classList.remove('hide');S.song=null;$('#ttl').textContent='';
   try{const s=await getSong(id);if(!byId[id]||!byId[id].i.startsWith('u'))store.set('last',id);openPiece(s,o)}catch(e){toast(e.message);closePlayer()}}
 function openItem(l,idx){const it=l.items[idx],ctx={l,idx};if(it.sight)return openSight(ctx);if(it.trainer)return openTrainer(it.trainer,{lv:it.lv,topic:it.topic,ctx});if(it.jam)return openTrainer('jam',{style:it.jam,ctx});if(it.song)return openSong(it.song,{h:it.h,ctx,sheet:it.sheet});audio();showPlayer();const sp=l.place?it:adaptSpec(it,lprog()[l.id]||{},idx),pc=buildEx(sp,sp.seed);openPiece(pc,{h:pc.hasL&&pc.hasR?'B':pc.hasL?'L':'R',mode:it.mode,speed:1,ctx})}
 function closePlayer(){renderTrain();if(S.trainer&&S.trainer.stop)S.trainer.stop();S.trainer=null;$('#ply').classList.remove('trn');S.playing=false;releaseAll();if(BK.el)BK.el.pause();renderToday();$('#ply').classList.add('hide');$('#home').classList.remove('hide');const c=S.ctx;renderCourse();renderSongs(true);if(c&&!c.placeDone)openLesson(c.l.daily?dailyLesson():c.l)}
 $('#back').onclick=closePlayer;
 function transpose(k){const s=S.song;if(!s||S.trainer)return;const d=k-(s.tr||0);if(!d)return;for(const n of s.notes)n.m+=d;s.tr=k;s.ks=null;s.lo+=d;s.hi+=d;if(s.lo<21||s.hi>108){for(const n of s.notes)n.m-=d;s.tr-=d;s.lo-=d;s.hi-=d;toast('No cabe en el teclado');return}
-  S.band=buildBand(s);S.bi=0;layout();restart(false);$('#trB').textContent='Tono '+(k>0?'+':'')+k;toast(k?'Transportada '+Math.abs(k)+' semitono'+(Math.abs(k)>1?'s':'')+(k>0?' arriba':' abajo')+': practicar en otras tonalidades fortalece la técnica y el oído.':'Tonalidad original')}
+  S.band=buildBand(s);S.bi=0;layout();restart(false);memSong();$('#trB').textContent='Tono '+(k>0?'+':'')+k;toast(k?'Transportada '+Math.abs(k)+' semitono'+(Math.abs(k)>1?'s':'')+(k>0?' arriba':' abajo')+': practicar en otras tonalidades fortalece la técnica y el oído.':'Tonalidad original')}
 $('#trB').onclick=()=>{const s=S.song;if(!s||s.sight)return;const seq=[0,1,2,-1,-2,5,-5,7],cur=s.tr||0,i=seq.indexOf(cur);transpose(seq[(i+1)%seq.length])};
 $('#moreT').onclick=()=>{const t=$('#moreT').parentElement,o=!t.classList.contains('open');t.classList.toggle('open',o);$('#moreT').setAttribute('aria-expanded',o);$('#moreT').textContent=o?'Menos ▴':'Más ▾'};
-$('#memB').onclick=()=>{S.memo=!S.memo;$('#memB').setAttribute('aria-pressed',S.memo);toast(S.memo?'Modo memoria: solo ves el tiempo que estás tocando; el resto lo pones tú de memoria. Empieza despacio y por frases.':'Modo memoria desactivado')};
+$('#memB').onclick=()=>{S.memo=((S.memo|0)+1)%4;$('#memB').setAttribute('aria-pressed',!!S.memo);$('#memB').textContent=S.memo?'Memoria '+S.memo:'Memoria';toast(['Modo memoria desactivado','Memoria 1: ves solo los 2 próximos tiempos','Memoria 2: solo el tiempo que tocas','Memoria 3: ¡sin notas! Todo de memoria'][S.memo])};
 $('#warmB').onclick=()=>{const s=S.song;if(!s||s.ex||S.trainer){toast('El calentamiento es para canciones');return}const K=keySig(s),t=K.mi?(K.t+0)%12:K.t,h=s.hasL&&s.hasR?'B':s.hasL?'L':'R',back={id:s.id,h:S.hands};
   const nm2=(K.mi?ES[t]+' menor':ES[t]+' mayor');S.playing=false;releaseAll();const pc=buildEx({g:'warm',t,mi:K.mi,h,bpm:76},1);pc.title='Calentamiento en '+nm2;openPiece(pc,{h,mode:'learn',speed:1});S.after=back;toast('Calentamiento de 1 minuto en '+nm2+', la tonalidad de la canción: cinco dedos y los acordes I–V–I. Al terminar, «Ir a la canción».')};
 
 $('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.v;segs();restart(S.mode==='learn')};
 $('#hands').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.hands=b.dataset.v;segs();restart(S.mode==='learn');memSong();if(S.hands!=='B'&&S.song&&S.song.hasL&&S.song.hasR&&S.mode!=='listen')toast('Tú tocas la mano '+(S.hands==='R'?'derecha':'izquierda')+'; la '+(S.hands==='R'?'izquierda':'derecha')+' la toca Tecla para que oigas la pieza entera.')};
 $('#spd').oninput=e=>{S.speed=+e.target.value;spdOut();memSong()};
-function memSong(){const s=S.song;if(!s||s.ex||s.sight||S.trainer||!byId[s.id])return;const M=store.get('mem',{});M[s.id]={sp:S.speed,h:S.hands};const ks=Object.keys(M);if(ks.length>300)delete M[ks[0]];store.set('mem',M)}
+function memSong(){const s=S.song;if(!s||s.ex||s.sight||S.trainer||!byId[s.id])return;const M=store.get('mem',{});M[s.id]={sp:S.speed,h:S.hands,tr:s.tr||0};const ks=Object.keys(M);if(ks.length>300)delete M[ks[0]];store.set('mem',M)}
 $('#playb').onclick=()=>{audio();if(S.done){restart(true);return}if(S.cdArm){S.cdArm=false;updPlay();return}if(!S.playing&&S.mode!=='learn'){startCD();return}S.playing=!S.playing;if(S.playing)wake();else releaseAll();updPlay()};
 $('#rst').onclick=()=>restart(S.mode==='learn');
 $('#viewB').onclick=()=>{cfg.view=cfg.view==='sheet'?'fall':'sheet';saveCfg();segs();layout()};
@@ -1231,6 +1231,22 @@ function micLoop(){if(!mic)return;mic.an.getFloatTimeDomainData(mic.buf);const f
   setTimeout(micLoop,30)}
 
 /* MIDI import */
+function parseMusicXML(txt){const doc=new DOMParser().parseFromString(txt,'application/xml');if(doc.querySelector('parsererror'))throw Error('XML no válido');const STEP={C:0,D:2,E:4,F:5,G:7,A:9,B:11},parts=[...doc.querySelectorAll('part')];if(!parts.length)throw Error('No es MusicXML de partitura');
+  let bpm=0,bpb=4;const notes=[],title=(doc.querySelector('work-title')||doc.querySelector('movement-title')||{}).textContent||'';
+  parts.forEach((pt,pi)=>{let div=1,t=0,lastStart=0;const open={};for(const ms of pt.querySelectorAll(':scope>measure')){for(const el of ms.children){const tg=el.tagName;
+      if(tg==='attributes'){const dv=el.querySelector('divisions');if(dv)div=+dv.textContent||div;const bt=el.querySelector('time>beats'),bty=el.querySelector('time>beat-type');if(bt&&pi===0)bpb=(+bt.textContent||4)*4/(+((bty||{}).textContent)||4)}
+      else if(tg==='direction'||tg==='sound'){const sd=tg==='sound'?el:el.querySelector('sound');if(sd&&sd.getAttribute('tempo')&&!bpm)bpm=+sd.getAttribute('tempo')}
+      else if(tg==='backup'){t-=(+el.querySelector('duration').textContent||0)/div}
+      else if(tg==='forward'){t+=(+el.querySelector('duration').textContent||0)/div}
+      else if(tg==='note'){if(el.querySelector('grace'))continue;const du=(+((el.querySelector('duration')||{}).textContent)||0)/div,ch=!!el.querySelector('chord'),st=ch?lastStart:t;if(!ch)lastStart=t;
+        const pc=el.querySelector('pitch');if(pc){const m=12*((+pc.querySelector('octave').textContent)+1)+STEP[pc.querySelector('step').textContent]+(+((pc.querySelector('alter')||{}).textContent)||0),staff=+((el.querySelector('staff')||{}).textContent)||1,h=parts.length>1?(pi===0?'R':'L'):(staff>=2?'L':'R'),ties=[...el.querySelectorAll('tie')].map(x=>x.getAttribute('type'));
+          if(ties.includes('stop')&&open[m]){open[m].d+=du;if(!ties.includes('start'))delete open[m]}else{const n={m,q:st,dq:du,h};n.d=du;notes.push(n);if(ties.includes('start'))open[m]=n}}
+        if(!ch)t+=du}}}});
+  bpm=bpm||90;const k=60/bpm;return{title:title.trim(),bpm:Math.round(bpm),bpb,g0:0,notes:notes.filter(n=>n.d>0).map(n=>({m:n.m,t:n.q*k,d:n.d*k,h:n.h})).sort((a,b)=>a.t-b.t)}}
+async function unzipXML(buf){const d=new DataView(buf),u8=new Uint8Array(buf);let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--)if(d.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)throw Error('No es un .mxl válido');
+  const n=d.getUint16(e+10,true);let p=d.getUint32(e+16,true);const ents=[];for(let i=0;i<n;i++){if(d.getUint32(p,true)!==0x02014b50)break;const meth=d.getUint16(p+10,true),cs=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),off=d.getUint32(p+42,true),name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));ents.push({meth,cs,off,name});p+=46+nl+xl+cl}
+  const ent=ents.find(x=>/\.(xml|musicxml)$/i.test(x.name)&&!/^META-INF\//.test(x.name));if(!ent)throw Error('El .mxl no contiene la partitura');const lo=ent.off,dataStart=lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true),raw=u8.subarray(dataStart,dataStart+ent.cs);
+  if(ent.meth===0)return new TextDecoder().decode(raw);if(typeof DecompressionStream==='undefined')throw Error('Este navegador no puede abrir .mxl: expórtalo como .musicxml');const ds=new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')));return await ds.text()}
 function parseMidi(buf){const d=new DataView(buf),L=d.byteLength;let p=0;const s4=()=>String.fromCharCode(d.getUint8(p),d.getUint8(p+1),d.getUint8(p+2),d.getUint8(p+3));
   if(L<14||s4()!=='MThd')throw Error('Ese archivo no es un MIDI');const ntr=d.getUint16(p+10),div=d.getUint16(p+12);p=8+d.getUint32(p+4);if(div&0x8000)throw Error('MIDI con tiempo SMPTE: no soportado');
   const tempos=[{tick:0,us:500000}],raw=[];let bpb=4;
@@ -1249,8 +1265,8 @@ function parseMidi(buf){const d=new DataView(buf),L=d.byteLength;let p=0;const s
   let first=Infinity;for(const n of raw)if(n.a<first)first=n.a;const f0=toS(first);
   const notes=raw.map(n=>{const t=toS(n.a);return{m:n.m,t:t-f0,d:Math.max(0.06,toS(n.b)-t),h:handOf(n)}});let us0=500000;for(const S0 of seg)if(S0.tick===0)us0=S0.us;
   return{notes,bpm:Math.round(6e7/us0),bpb,g0:-f0}}
-async function importFile(f,k){const r=parseMidi(await f.arrayBuffer());const title=f.name.replace(/\.(mid|midi|kar)$/i,'').replace(/[_-]+/g,' ').trim()||'Mi MIDI';let end=0;r.notes.forEach(n=>end=Math.max(end,n.t+n.d));
-  const u={id:'u'+Date.now()+'-'+k,title,sub:r.notes.length+' notas · MIDI importado',bpm:r.bpm,bpb:r.bpb,g0:+r.g0.toFixed(3),s:Math.round(end),n:r.notes.map(n=>[n.m,+n.t.toFixed(3),+n.d.toFixed(3),n.h==='L'?1:0])};
+async function importFile(f,k){const isX=/\.(musicxml|xml|mxl)$/i.test(f.name),r=isX?parseMusicXML(/\.mxl$/i.test(f.name)?await unzipXML(await f.arrayBuffer()):await f.text()):parseMidi(await f.arrayBuffer());const title=(isX&&r.title)||f.name.replace(/\.(mid|midi|kar|musicxml|xml|mxl)$/i,'').replace(/[_-]+/g,' ').trim()||'Mi MIDI';let end=0;r.notes.forEach(n=>end=Math.max(end,n.t+n.d));
+  const u={id:'u'+Date.now()+'-'+k,title,sub:r.notes.length+' notas · '+(isX?'MusicXML':'MIDI')+' importado',bpm:r.bpm,bpb:r.bpb,g0:+r.g0.toFixed(3),s:Math.round(end),n:r.notes.map(n=>[n.m,+n.t.toFixed(3),+n.d.toFixed(3),n.h==='L'?1:0])};
   mine.unshift(u);try{await IDB.put(u)}catch(e){if(!store.set('mine',mine))toast('No cabe guardado en este navegador: podrás tocarla solo ahora.')}return u}
 const lvOf=x=>x<3.2?1:x<6?2:x<9.5?3:x<14?4:5;
 async function importPack(f,k){const j=JSON.parse(await f.text());if(!j||j.tecla!==1||!Array.isArray(j.songs))throw Error('No es un paquete de Tecla');const out=[];
@@ -1258,7 +1274,7 @@ async function importPack(f,k){const j=JSON.parse(await f.text());if(!j||j.tecla
     n.sort((a,b)=>a[1]-b[1]);const u={id:'u'+Date.now()+'-'+k+'-'+i,title:String(sg.t||'Canción'),comp:String(sg.c||''),sub:String(sg.c||'Paquete Tecla'),lv:sg.x!=null?lvOf(sg.x):0,bpm:sg.b,bar:sg.bar||4,bu:sg.bu||1,pk:sg.pk||0,g0:0,s:Math.round(end),n};
     mine.unshift(u);try{await IDB.put(u)}catch(e){store.set('mine',mine)}out.push(u)}return out}
 const base=n=>n.toLowerCase().replace(/\.(tecla\.json|json|mid|midi|kar|mp3|m4a|wav|aac)$/,'').replace(/[_-]+/g,' ').trim();
-async function importFiles(list){const all=[...list],auds=all.filter(f=>/\.(mp3|m4a|wav|aac)$/i.test(f.name)||/^audio\/(mpeg|mp4|wav|aac|x-m4a)/.test(f.type));const fs=all.filter(f=>!auds.includes(f)&&(/\.(mid|midi|kar|json)$/i.test(f.name)||/midi|json/.test(f.type)));
+async function importFiles(list){const all=[...list],auds=all.filter(f=>/\.(mp3|m4a|wav|aac)$/i.test(f.name)||/^audio\/(mpeg|mp4|wav|aac|x-m4a)/.test(f.type));const fs=all.filter(f=>!auds.includes(f)&&(/\.(mid|midi|kar|json|musicxml|xml|mxl)$/i.test(f.name)||/midi|json|xml/.test(f.type)));
   if(!fs.length){toast(auds.length?'Abre la canción y pulsa «+ Grabación» para añadirle el audio':'Elige archivos .mid o .tecla.json');return}
   let ok=0,bad=0,lastU=null;const added=[];for(let k=0;k<fs.length;k++){try{if(/\.json$/i.test(fs[k].name)||/json/.test(fs[k].type)){const us=await importPack(fs[k],k);ok+=us.length;lastU=us[0];added.push(...us)}else{lastU=await importFile(fs[k],k);ok++;added.push(lastU)}}catch(e){bad++}}
   let na=0;for(const a of auds){const u=added.find(x=>base(x.title)===base(a.name))||(added.length===1&&auds.length===1?added[0]:null);if(u){await attachAudio(u.id,a);na++}}if(na)toast(na+' grabaciones añadidas');
