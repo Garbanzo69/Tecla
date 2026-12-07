@@ -35,6 +35,7 @@ body.big #home,body.big .panel,body.big #resP{zoom:1.15}body.big #hint,body.big 
 .pv{position:absolute;top:6px;right:48px;width:40px;height:40px;border-radius:10px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px}.pv.on{color:#b3283b}
 .tags .nw{background:#b3283b;color:#fff;border-color:#b3283b}
 .tools .xtra{display:none}.tools.open .xtra{display:inline-block}@media (min-width:1100px){.tools .xtra{display:inline-block}.tools #moreT{display:none}}
+.howto{margin:0 0 16px;font-size:15px}.howto summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}.howto ol{margin:6px 0 0;padding-left:22px;line-height:1.5}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -195,7 +196,13 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:7
 </section>
 
 <section id="t-mine" class="hide">
-  <p style="margin-top:0"><label class="btn pri" for="file">Importar canciones</label> <span class="count">Archivos MIDI o paquetes <b>.tecla.json</b> que te prepare Claude. Puedes elegir varios a la vez. Se guardan solo en este dispositivo y no se publican.</span> <input type="file" id="file" accept=".mid,.midi,.kar,.json,.musicxml,.xml,.mxl,.mp3,.m4a,.wav,.aac,audio/*,application/json" multiple class="hide"></p>
+  <p style="margin-top:0"><label class="btn pri" for="file">Importar canciones</label> <span class="count">Archivos MIDI, MusicXML (<b>.musicxml</b>, <b>.mxl</b>) o paquetes <b>.tecla.json</b> que te prepare Claude. Puedes elegir varios a la vez. Se guardan solo en este dispositivo y no se publican.</span> <input type="file" id="file" accept=".mid,.midi,.kar,.json,.musicxml,.xml,.mxl,.mp3,.m4a,.wav,.aac,audio/*,application/json" multiple class="hide"></p>
+  <details class="howto"><summary>¿De dónde saco partituras libres?</summary><ol>
+    <li><b>Mutopia Project</b> (mutopiaproject.org): Burgmüller, Schumann, Chaikovski, Satie, Bach… en dominio público. Descarga el archivo <b>MIDI</b> de la pieza.</li>
+    <li><b>MuseScore</b>: abre una partitura que puedas usar y elige <i>Exportar → MusicXML</i> (.mxl). Se importa con dinámicas y manos separadas.</li>
+    <li><b>IMSLP</b>: muchas obras tienen archivos MIDI o MusicXML además del PDF.</li>
+    <li>En el iPad, guarda el archivo en «Archivos» y luego pulsa <b>Importar canciones</b>. Puedes añadir el audio original (MP3) de una grabación que tengas para tocar encima.</li>
+    <li>Usa solo música libre de derechos o que hayas comprado con licencia: se queda solo en tu dispositivo.</li></ol></details>
   <div id="mgrid"></div>
 </section>
 
@@ -405,7 +412,7 @@ function autoFinger(s){for(const h of['R','L']){const G=[];for(const n of s.note
   flush()}return s}
 async function getSong(id){if(cache[id])return cache[id];const c=byId[id];
   if(c){await loadPack(c.p);const[b,bar,bu,pk,R,L,DY]=PACKS[c.p][id];const notes=[];dec(R,'R',b,notes);dec(L,'L',b,notes);return cache[id]=autoFinger(finish({id,title:c.t,comp:c.c,lv:c.lv,bpm:b,bar,bu,pk,g0:0,notes,dy:(DY||[]).map(([t,v])=>({t:t*60/b/24,v}))}))}
-  const u=mine.find(x=>x.id===id);if(u)return cache[id]=finish({id,title:u.title,comp:u.comp||'MIDI importado',lv:u.lv||0,bpm:u.bpm,bar:u.bar||u.bpb,bu:u.bu||1,pk:u.pk||0,g0:u.g0,notes:u.n.map(a=>({m:a[0],t:a[1],d:a[2],h:a[3]?'L':'R',f:0})),dy:(u.dy||[]).map(([t,v])=>({t,v})),hp:(u.hp||[]).map(([k,a,b])=>({k,a,b}))});
+  const u=mine.find(x=>x.id===id);if(u)return cache[id]=autoFinger(finish({id,title:u.title,comp:u.comp||'MIDI importado',lv:u.lv||0,bpm:u.bpm,bar:u.bar||u.bpb,bu:u.bu||1,pk:u.pk||0,g0:u.g0,notes:u.n.map(a=>({m:a[0],t:a[1],d:a[2],h:a[3]?'L':'R',f:0})),dy:(u.dy||[]).map(([t,v])=>({t,v})),hp:(u.hp||[]).map(([k,a,b])=>({k,a,b}))}));
   throw Error('Canción no encontrada')}
 
 /* ---------- exercise generators ---------- */
@@ -1227,7 +1234,7 @@ function pitch(b,sr){let n=b.length,rms=0;for(let i=0;i<n;i++)rms+=b[i]*b[i];rms
   const x=b.subarray(r1,r2),m=x.length,c=new Float32Array(m>>1);for(let i=0;i<c.length;i++){let s=0;for(let j=0;j<m-i;j++)s+=x[j]*x[j+i];c[i]=s}
   let d=0;while(d<c.length-1&&c[d]>c[d+1])d++;let mv=-1,mp=-1;for(let i=d;i<c.length;i++)if(c[i]>mv){mv=c[i];mp=i}if(mp<1||mp>=c.length-1)return null;
   const a=(c[mp-1]+c[mp+1]-2*c[mp])/2,bb=(c[mp+1]-c[mp-1])/2;return sr/(a?mp-bb/(2*a):mp)}
-function micLoop(){if(!mic)return;mic.an.getFloatTimeDomainData(mic.buf);const f=pitch(mic.buf,AC.sampleRate);const m=f&&f>25&&f<4200?Math.round(69+12*Math.log2(f/440)):null;
+function micLoop(){if(!mic)return;mic.an.getFloatTimeDomainData(mic.buf);const f=pitch(mic.buf,AC.sampleRate);const m=f&&f>25&&f<4200?Math.round(69+12*Math.log2(f/440)):null;mic.f=f&&f>25&&f<4200?f:null;
   if(m!=null){mic.quiet=0;if(m===mic.cand)mic.cnt++;else{mic.cand=m;mic.cnt=1}const onset=mic.cur===m&&mic.rms>mic.lr*1.9&&mic.rms>0.03;
     if((mic.cnt===2&&m!==mic.cur)||onset){if(mic.cur!=null)noteOff(mic.cur);mic.cur=m;noteOn(m,90,'mic')}}
   else if(++mic.quiet>3&&mic.cur!=null){noteOff(mic.cur);mic.cur=null}
@@ -1625,7 +1632,8 @@ function singT(o){return{kind:'sing',title:'Canta (Kodály)',lo:48,hi:72,lv:o.lv
     trainerDone(acc,'Canta: '+SING_LV[this.lv].n,[[this.ok+'/'+this.n,'a la primera'],['Nivel '+(this.lv+1),'de '+SING_LV.length],['micro','afinación']],acc>=.75?'¡Buen oído interno! En el método Kodály se canta antes de tocar: lo que cantas, lo entiendes.':'Tararea bajito, sin forzar, y busca la nota con la voz hasta que «encaje». Hace falta un sitio silencioso y Tecla abierta fuera de Claude (para el micrófono).')},
   tick(){},hud(){return 'Canta · '+Math.min(this.k+1,this.n)+'/'+this.n+(mic?'':' · sin micrófono')},tint(){return this.state==='done'?{[60+this.pc]:'#7fdc6a'}:{}},
   draw(c,hy){bigText(c,this.state==='sing'?'🎤':this.state==='done'?'✓':'♪',hy*.33,Math.min(110,hy*.3),this.state==='done'?'#7fdc6a':'#f1ede4');c.fillStyle='#a49fae';c.font='500 17px Lexend,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
-    c.fillText(this.got!=null&&this.state==='sing'?'Oigo: '+ES[pc12(this.got)]:SING_LV[this.lv].sol?'Do es la tónica: busca cada nota desde ella':'Canta con «la» o «u», cerca del micrófono',W/2,hy*.6)}}}
+    c.fillText(this.got!=null&&this.state==='sing'?'Oigo: '+ES[pc12(this.got)]:SING_LV[this.lv].sol?'Do es la tónica: busca cada nota desde ella':'Canta con «la» o «u», cerca del micrófono',W/2,hy*.6);
+    if(this.state==='sing'&&mic&&mic.f){const mm=69+12*Math.log2(mic.f/440);let d=((mm-(60+this.pc))%12+12)%12;if(d>6)d-=12;const cents=Math.max(-300,Math.min(300,d*100)),bw=Math.min(420,W-80),bx=W/2-bw/2,by=hy*.72;c.fillStyle='rgba(255,255,255,.08)';c.fillRect(bx,by,bw,10);c.fillStyle='#7fdc6a';c.fillRect(W/2-bw*.05,by-4,bw*.1,18);c.fillStyle=Math.abs(cents)<=50?'#7fdc6a':'#e3a91c';c.beginPath();c.arc(W/2+cents/300*bw/2,by+5,9,0,7);c.fill();c.fillStyle='#a49fae';c.font='500 13px Lexend,system-ui,sans-serif';c.fillText(Math.abs(cents)<=50?'¡Ahí!':cents>0?'Más grave':'Más agudo',W/2,by+32)}}}}
 function jamT(o){const style=o.style||'pop',J=JAMS[style],q=60/J.bpm,prog=J.prog.split(' ');return{kind:'jam',style,title:'Improvisa: '+J.n,lo:48,hi:84,bpm:J.bpm,
   start(){const E=[];let t=0;for(let h=-4;h<0;h++)E.push({t:h*q,k:'H',v:1});const loops=prog.length>=12?2:4;
     for(let L=0;L<loops;L++)for(const ch of prog){const c=chordOf(ch),b0=t;for(const k of[0,2])E.push({t:b0+k*q,k:'K',v:1});for(const k of[1,3])E.push({t:b0+k*q,k:'S',v:.8});for(let h=0;h<4;h+=.5)E.push({t:b0+(J.swing&&h%1?h+.17:h)*q,k:'H',v:h%1?.6:1});
