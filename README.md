@@ -25,7 +25,7 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Partitura con dinámicas (p, mf, f…) cuando la fuente las trae, armadura, compás, números de compás, alteraciones según la tonalidad, silencios, corcheas unidas por barras, puntillos y ligaduras en la barra de compás.
 - Ayudas que se retiran solas al dominar cada canción, dinámica (p, f, crescendo) con MIDI y logros.
 - Banda de acompañamiento (batería, bajo y acordes) generada para cada canción.
-- Mis canciones: importa tus MIDI, MusicXML (.musicxml / .mxl, por ejemplo exportados desde MuseScore, con sus dinámicas y reguladores) o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
+- Mis canciones: importa tus MIDI, MusicXML (.musicxml / .mxl, por ejemplo exportados desde MuseScore, con sus dinámicas, reguladores, ligaduras de expresión, picados y acentos; nivel y digitación automáticos; renombrar o intercambiar manos) o paquetes `.tecla.json` y añade la grabación original (MP3) sincronizada. Todo se guarda solo en tu dispositivo.
 - Perfil con mapa de teclas (las que más fallas en rojo, con ejercicio directo), gráfica de las dos últimas semanas (minutos y % de acierto) y evolución de tus intentos en cada canción.
 - Antes de empezar, la cuenta atrás te dice dónde colocar cada mano y con qué dedo.
 - Biblioteca con favoritas y filtros «a mi nivel» y «una mano / dos manos»; opción de letra grande.
