@@ -782,7 +782,7 @@ function drawSheet(c,hy,N,now){const s=S.song;if(!s.ks)s.ks=keySig(s);const KS=s
   c.fillStyle=ink+'.4)';for(let i=0;i<5;i++){c.fillRect(16,tB-i*sp,W-26,1);c.fillRect(16,bT+i*sp,W-26,1)}
   const tA=S.t-(x0-lx)/pps,tZ=S.t+(W-x0)/pps;c.font='500 11px Lexend,system-ui,sans-serif';c.textAlign='left';c.textBaseline='alphabetic';
   grid((bt,dn)=>{if(!dn)return;const x=x0+(bt-S.t)*pps;if(x<lx)return;c.fillStyle=ink+'.35)';c.fillRect(x,tB-4*sp,1,bB-tB+4*sp);const bn=Math.round((bt-o)/barS)+1;if(bn>=1){c.fillStyle=ink+'.45)';c.fillText(String(bn),x+3,tB-4.4*sp)}},tA,tZ);
-  if(S.loop){const xa=x0+(S.loop.a-S.t)*pps,xb=x0+(S.loop.b-S.t)*pps;c.fillStyle='rgba(227,169,28,.08)';c.fillRect(xa,top,xb-xa,area);c.fillStyle='#e3a91c';c.fillRect(xb,top,2,area)}
+  if(S.loop){const xa=x0+(S.loop.a-S.t)*pps,xb=x0+(S.loop.b-S.t)*pps;c.fillStyle='rgba(227,169,28,.08)';c.fillRect(xa,top,xb-xa,area);c.fillStyle='#e3a91c';c.fillRect(xb,top,2,area);if(S.study){const st=S.study.steps[S.study.i];if(st&&st.n){c.font='600 13px Lexend,system-ui,sans-serif';c.textAlign='left';c.textBaseline='top';c.fillText(st.n.split(':')[0],Math.max(lx+4,xa+4),top+2)}}}
   c.save();c.beginPath();c.rect(lx,0,W-lx,hy);c.clip();
   const g=S.mode==='learn'&&S.groups[S.gi],pulse=0.55+0.45*Math.sin(now*0.008),aid=aidNow(),grp={};
   if(!s.rests)s.rests=computeRests(s);for(const h of['R','L']){const ym=h==='R'?tB-2*sp:bT+2*sp,on=S.mode==='listen'||S.hands==='B'||S.hands===h;c.fillStyle=c.strokeStyle=ink+(on?'.75)':'.35)');
@@ -1067,7 +1067,7 @@ $('#resP').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const v
   if(v==='faster'||v==='slower'){S.speed=Math.max(0.3,Math.min(1.5,+(S.speed*(v==='faster'?1.1:0.85)).toFixed(2)));$('#spd').value=S.speed;spdOut();restart(true);return}
   if(v==='again'){if(ctx&&!ctx.l.place&&!S.song.id.startsWith?.('x')&&ctx.l.items[ctx.idx].g){openItem(ctx.l,ctx.idx);return}restart(true)}else if(v==='lib'||v==='lesson')closePlayer();else if(v==='learn'){S.mode='learn';segs();restart(true)}
   else if(v==='nextex')openItem(ctx.l,ctx.idx+1);
-  else{const list=filtered(),i=list.findIndex(c=>c.i===S.id);openSong((list[i+1]||list[0]).i)}};
+  else{const list=filtered(),i=list.findIndex(c=>c.i===S.id);if(i>=0){openSong((list[i+1]||list[0]).i);return}const cur=byId[S.id],best=store.get('best',{});if(cur){const c=CAT.filter(x=>x.col===cur.col&&x.i!==cur.i&&!(best[x.i]&&best[x.i].s===3)).sort((a,b)=>Math.abs(a.x-cur.x-.3)-Math.abs(b.x-cur.x-.3))[0];if(c){openSong(c.i);return}}openSong(list[0].i)}};
 
 /* ---------- home: tabs ---------- */
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;showTab(b.dataset.t)};
@@ -1638,7 +1638,7 @@ $('#studyB').onclick=()=>{if(!S.song||S.song.ex)return;audio();if(S.study){S.stu
 const MEDALS=[['racha3','3 días seguidos',()=>streak()>=3],['racha7','Una semana seguida',()=>streak()>=7],['racha30','Un mes seguido',()=>streak()>=30],['les5','5 lecciones',()=>nLes()>=5],['les25','25 lecciones',()=>nLes()>=25],['les60','60 lecciones',()=>nLes()>=60],
   ['song1','Primera canción con ★★★',()=>nBest(3)>=1],['song10','10 canciones con ★★★',()=>nBest(3)>=10],['read5','Lectura: nivel 5',()=>(ST.readLv||0)>=4],['ear5','Oído: nivel 5',()=>(ST.earLv||0)>=4],['sight4','Primera vista: nivel 4',()=>(ST.sightLv||0)>=3],
   ['mid','Nivel intermedio',()=>ST.rating>=6],['hora','1 hora de práctica',()=>Object.values(days).reduce((a,b)=>a+b,0)>=3600],['diez','10 horas de práctica',()=>Object.values(days).reduce((a,b)=>a+b,0)>=36000],
-  ['rhy3','Ritmo: nivel 3',()=>(ST.rhyLv||0)>=2],['fet3','Oído funcional: nivel 3',()=>(ST.fetLv||0)>=2],['ivr3','Intervalos: nivel 3',()=>(ST.ivrLv||0)>=2],['rush30','Contrarreloj: 30 notas',()=>Math.max(0,...Object.values(ST.rush||{}))>=30],['che2','Acordes de oído: nivel 2',()=>(ST.cheLv||0)>=1],['dict','Dictados superados',()=>(ST.rdiLv||0)>=1&&(ST.mdiLv||0)>=1]];
+  ['rhy3','Ritmo: nivel 3',()=>(ST.rhyLv||0)>=2],['fet3','Oído funcional: nivel 3',()=>(ST.fetLv||0)>=2],['ivr3','Intervalos: nivel 3',()=>(ST.ivrLv||0)>=2],['rush30','Contrarreloj: 30 notas',()=>Math.max(0,...Object.values(ST.rush||{}))>=30],['che2','Acordes de oído: nivel 2',()=>(ST.cheLv||0)>=1],['dict','Dictados superados',()=>(ST.rdiLv||0)>=1&&(ST.mdiLv||0)>=1],['semana','Semana perfecta: objetivo cumplido 7 días seguidos',()=>{for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);if((days[dkey(d)]||0)<cfg.goal*60)return false}return true}],['fav5','5 canciones favoritas',()=>store.get('fav',[]).length>=5],['clas10','10 piezas clásicas tocadas',()=>Object.keys(store.get('pc',{})).filter(i=>byId[i]&&byId[i].col==='clas').length>=10]];
 const nLes=()=>{const p=lprog();return LESSONS.filter(l=>lesStars(l,p)).length},nBest=k=>Object.values(store.get('best',{})).filter(b=>b.s>=k).length;
 function checkMedals(){const got=store.get('medals',[]);let nw=0;for(const[k,n,f]of MEDALS){if(got.includes(k))continue;let ok=false;try{ok=f()}catch(e){}if(ok){got.push(k);nw++;setTimeout(()=>toast('Logro conseguido: '+n),600*nw)}}if(nw)store.set('medals',got)}
 function medalsHTML(){const got=store.get('medals',[]);return MEDALS.map(([k,n])=>'<span class="'+(got.includes(k)?'on':'')+'">'+n+'</span>').join('')}
