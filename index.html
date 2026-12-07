@@ -348,6 +348,8 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:7
   <div class="srow"><span>Copia de seguridad<small>Tu progreso, logros y ajustes, para pasarlos del iPad a otro aparato o guardarlos. Las canciones que importes no van incluidas.</small></span><span style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none"><button class="btn" id="bkE">Guardar</button><button class="btn" id="bkC">Copiar</button><button class="btn" id="bkI">Cargar</button><button class="btn" id="bkP">Pegar</button></span></div>
   <div class="srow"><span>Resumen para tu profesor<small>Copia un informe de tu progreso en texto para enviarlo por WhatsApp o correo</small></span><button class="btn" id="repB">Copiar informe</button></div>
   <div class="srow"><span>Que suene tu piano<small>La app toca por los altavoces de tu piano digital (salida MIDI) en vez de por el iPad</small></span><span style="display:flex;gap:6px;align-items:center"><button class="btn" id="moutN" style="min-height:36px;font-size:13px">Elegir salida</button><button class="sw" id="mout" aria-label="Que suene tu piano"></button></span></div>
+  <div class="srow"><span>Decir las notas en voz alta<small>Dice el nombre de cada tecla que pulsas (útil para aprender las notas o con baja visión)</small></span><button class="sw" id="say" aria-label="Decir las notas en voz alta"></button></div>
+  <div class="srow"><span>La banda también por el piano<small>Solo si tu piano tiene sonidos General MIDI (batería en el canal 10, bajo y pad)</small></span><button class="sw" id="moutBand" aria-label="La banda también por el piano"></button></div>
   <div class="srow"><span>Sonido</span><div class="seg" id="inst"><button data-v="piano">Piano</button><button data-v="epiano">Eléctrico</button><button data-v="organ">Órgano</button></div></div>
   <div class="srow"><span>Reverberación<small>Un poco de sala, como en un auditorio</small></span><button class="sw" id="rev" aria-label="Reverberación"></button></div>
   <div class="srow"><span>Volumen</span><input type="range" id="vol" min="0" max="1" step="0.05" aria-label="Volumen"></div>
@@ -372,7 +374,7 @@ const RANK={fam:0,xmas:1,kids:2,clas:3,rag:4,bach:5,folk:6};const LVS=['','Princ
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('tecla.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tecla.'+k,JSON.stringify(v));return true}catch(e){return false}}};
 const cfg=Object.assign({names:'es',aid:'auto',count:true,fing:true,own:true,metro:false,vol:0.8,view:'fall',goal:10,cd:5,band:true,bandVol:0.55,backOn:true,backVol:0.9,adapt:true,lat:0,big:false,inst:'piano',rev:false,mout:false},store.get('cfg',{}));cfg.mic=false;
-const saveCfg=()=>store.set('cfg',{names:cfg.names,fing:cfg.fing,own:cfg.own,metro:cfg.metro,vol:cfg.vol,view:cfg.view,goal:cfg.goal,cd:cfg.cd,aid:cfg.aid,count:cfg.count,band:cfg.band,bandVol:cfg.bandVol,backOn:cfg.backOn,backVol:cfg.backVol,adapt:cfg.adapt,lat:cfg.lat||0,big:!!cfg.big,inst:cfg.inst||'piano',rev:!!cfg.rev,mout:!!cfg.mout,moutName:cfg.moutName||''});document.body.classList.toggle('big',!!cfg.big);
+const saveCfg=()=>store.set('cfg',{names:cfg.names,fing:cfg.fing,own:cfg.own,metro:cfg.metro,vol:cfg.vol,view:cfg.view,goal:cfg.goal,cd:cfg.cd,aid:cfg.aid,count:cfg.count,band:cfg.band,bandVol:cfg.bandVol,backOn:cfg.backOn,backVol:cfg.backVol,adapt:cfg.adapt,lat:cfg.lat||0,big:!!cfg.big,inst:cfg.inst||'piano',rev:!!cfg.rev,mout:!!cfg.mout,moutName:cfg.moutName||'',say:!!cfg.say,moutBand:!!cfg.moutBand});document.body.classList.toggle('big',!!cfg.big);
 const WEB='https://garbanzo69.github.io/Tecla/',onWeb=/github\.io$/.test(location.hostname);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmtT=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
@@ -718,7 +720,7 @@ function seekTo(t0,keep){releaseAll();reset(t0);S.t=t0-(keep?0.6:1)*S.speed;S.ap
 
 /* ---------- input & judging ---------- */
 const down=new Map();
-function noteOn(m,vel,src){audio();if(!S.playing&&!S.cdArm&&S.song&&!S.trainer&&!S.done&&S.mode!=='learn'&&$('#res').classList.contains('hide')&&$('#sync').classList.contains('hide')&&!$('#ply').classList.contains('hide'))startCD();if(down.has(m))noteOff(m);const snd=src==='touch'||src==='kbd'||(src==='midi'&&cfg.own&&!cfg.mout);const rj=judge(m,src,vel);let re=null;if(S.playing&&S.song&&!S.trainer&&S.mode!=='listen'){re={t:S.t,m,v:vel||90,d:.3};(S.rec||(S.rec=[])).push(re);if(S.rec.length>4000)S.rec.shift()}down.set(m,{o:snd?synth(m,vel,0):null,r:rj,re})}
+function noteOn(m,vel,src){audio();if(!S.playing&&!S.cdArm&&S.song&&!S.trainer&&!S.done&&S.mode!=='learn'&&$('#res').classList.contains('hide')&&$('#sync').classList.contains('hide')&&!$('#ply').classList.contains('hide'))startCD();if(down.has(m))noteOff(m);const snd=src==='touch'||src==='kbd'||(src==='midi'&&cfg.own&&!cfg.mout);const rj=judge(m,src,vel);if(cfg.say&&src!=='mic'&&window.speechSynthesis&&(S.mode!=='play'||!S.playing)){try{speechSynthesis.cancel();const ut=new SpeechSynthesisUtterance((nameOf(m)||noteLab(m)).replace('♯',' sostenido').replace('♭',' bemol'));ut.lang='es-ES';ut.rate=1.3;speechSynthesis.speak(ut)}catch(e){}}let re=null;if(S.playing&&S.song&&!S.trainer&&S.mode!=='listen'){re={t:S.t,m,v:vel||90,d:.3};(S.rec||(S.rec=[])).push(re);if(S.rec.length>4000)S.rec.shift()}down.set(m,{o:snd?synth(m,vel,0):null,r:rj,re})}
 let pedal=false,sus=[];
 function noteOff(m,src){const k=down.get(m);if(!k)return;if(k.re)k.re.d=Math.max(.08,S.t-k.re.t);if(k.o){if(pedal&&src==='midi')sus.push(k.o);else k.o.off()}down.delete(m)}
 function pedalSet(on){if(on===pedal)return;pedal=on;if(!on){sus.forEach(o=>o.off());sus=[]}if(S.trainer&&S.trainer.pedal&&S.playing)S.trainer.pedal(on)}
@@ -876,9 +878,13 @@ function step(dt){const s=S.song,N=s.notes,prev=S.t;let nt=prev+dt*S.speed,chg=f
   if(chg)updHud();
   if(S.loop&&nt>=S.loop.b){if(S.study){studyPass();return}if(S.mode==='play')ladder();seekTo(S.loop.a,true);return}
   if(nt>s.end+0.8)finishSong()}
-function schedBand(){if((!cfg.band&&!(S.trainer&&S.trainer.kind==='jam'))||!AC||!BANDG||!S.band)return;const E=S.band,g=S.mode==='learn'&&S.groups[S.gi];let lim=S.t+0.12*S.speed;if(g)lim=Math.min(lim,g.t-1e-3);
+let MBP=null;function midiBand(MO,e,at,d){try{const ts=performance.now()+Math.max(0,(at-AC.currentTime))*1000,v=x=>Math.max(1,Math.min(127,Math.round(x)));if(MBP!==MO){MO.send([0xC1,33]);MO.send([0xC2,89]);MBP=MO}
+  if(e.k==='K'||e.k==='S'||e.k==='H'){const n=e.k==='K'?36:e.k==='S'?38:42;MO.send([0x99,n,v(95*(e.v||1))],ts);MO.send([0x89,n,0],ts+90)}
+  else if(e.k==='B'){MO.send([0x91,e.m,v(85)],ts);MO.send([0x81,e.m,0],ts+Math.max(.1,d||.5)*1000)}
+  else if(e.ms){for(const m of e.ms){MO.send([0x92,m,v(45)],ts);MO.send([0x82,m,0],ts+Math.max(.2,d||1)*1000)}}}catch(err){}}
+function schedBand(){if((!cfg.band&&!S.trainer)||!AC||!BANDG||!S.band)return;const E=S.band,g=S.mode==='learn'&&S.groups[S.gi];let lim=S.t+0.12*S.speed;if(g)lim=Math.min(lim,g.t-1e-3);
   while(S.bi<E.length&&E[S.bi].t<=lim){const e=E[S.bi++];if(e.t<S.t-0.06)continue;const at=AC.currentTime+Math.max(0,(e.t-S.t)/S.speed),d=(e.d||0)/S.speed;
-    if(e.k==='K')dKick(at,e.v);else if(e.k==='S')dSnare(at,e.v);else if(e.k==='H')dHat(at,e.v);else if(e.k==='B')dBass(at,e.m,d);else dPad(at,e.ms,d)}}
+    const MO=cfg.moutBand&&mOut();if(MO)midiBand(MO,e,at,d);else if(e.k==='K')dKick(at,e.v);else if(e.k==='S')dSnare(at,e.v);else if(e.k==='H')dHat(at,e.v);else if(e.k==='B')dBass(at,e.m,d);else dPad(at,e.ms,d)}}
 /* original recording */
 const BK={el:null,src:null,url:null,unlocked:false};
 function bkEl(){if(!BK.el){BK.el=new Audio();BK.el.preload='auto';BK.el.playsInline=true;BK.el.setAttribute('playsinline','');BK.el.preservesPitch=BK.el.webkitPreservesPitch=true}
@@ -915,7 +921,7 @@ function segs(){for(const b of document.querySelectorAll('#mode button'))b.setAt
   for(const b of document.querySelectorAll('#names button'))b.setAttribute('aria-pressed',b.dataset.v===cfg.names);
   for(const b of document.querySelectorAll('#cdS button'))b.setAttribute('aria-pressed',+b.dataset.v===cfg.cd);
   for(const b of document.querySelectorAll('#goal button'))b.setAttribute('aria-pressed',+b.dataset.v===cfg.goal);for(const b of document.querySelectorAll('#inst button'))b.setAttribute('aria-pressed',b.dataset.v===(cfg.inst||'piano'));
-  for(const k of['own','metro','fing','adapt','count','big','rev','mout'])$('#'+k).setAttribute('aria-pressed',!!cfg[k]);for(const b of document.querySelectorAll('#aid button'))b.setAttribute('aria-pressed',b.dataset.v===cfg.aid);$('#studyB').setAttribute('aria-pressed',!!S.study);$('#studyB').classList.toggle('hide',!S.song||!!S.song.ex);$('#micb').setAttribute('aria-pressed',cfg.mic);$('#vol').value=cfg.vol;$('#bandV').value=cfg.bandVol;$('#backV').value=cfg.backVol;
+  for(const k of['own','metro','fing','adapt','count','big','rev','mout','say','moutBand'])$('#'+k).setAttribute('aria-pressed',!!cfg[k]);for(const b of document.querySelectorAll('#aid button'))b.setAttribute('aria-pressed',b.dataset.v===cfg.aid);$('#studyB').setAttribute('aria-pressed',!!S.study);$('#studyB').classList.toggle('hide',!S.song||!!S.song.ex);$('#micb').setAttribute('aria-pressed',cfg.mic);$('#vol').value=cfg.vol;$('#bandV').value=cfg.bandVol;$('#backV').value=cfg.backVol;
   $('#viewB').setAttribute('aria-pressed',cfg.view==='sheet')}
 function spdOut(){$('#spdo').textContent=Math.round(S.speed*100)+'%'}
 function updLoop(){const b=$('#loopB');b.setAttribute('aria-pressed',!!S.loop);b.textContent=S.loop?(S.loop.n==='s'?'Sección':'Bucle: '+S.loop.n+' c.'):'Bucle';
@@ -1106,8 +1112,10 @@ function renderCourse(){const p=lprog(),nx=nextLesson(),k=skipIdx();let done=0,s
   $('#go').textContent=done?'Continuar: '+nx.no+' '+nx.t:'Empezar el curso';
   $('#units').innerHTML=UNITS.map((u,ui)=>'<section class="unit"><h2>'+(ui+1)+'. '+esc(u.t)+'</h2><p>'+esc(u.d)+'</p><div class="lgrid">'+u.L.map(l=>{const s=lesStars(l,p);
     const sk=!s&&LESSONS.indexOf(l)<k,due=p[l.id]&&p[l.id].rv&&p[l.id].rv<=dkey(new Date());
-    return '<button class="les'+(s||sk?' done':'')+(l===nx?' next':'')+'" data-l="'+l.id+'"><span class="num">'+(sk?'✓':l.no)+'</span><span><b>'+esc(l.t)+'</b><small>'+(sk?'<span style="color:var(--mute)">Convalidada</span>':starsH(s))+(due?' <span style="color:var(--mute);letter-spacing:0">· repasar</span>':'')+'</small></span></button>'}).join('')+'</div></section>').join('')}
-$('#units').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openLesson(LESSONS.find(l=>l.id===b.dataset.l))};
+    return '<button class="les'+(s||sk?' done':'')+(l===nx?' next':'')+'" data-l="'+l.id+'"><span class="num">'+(sk?'✓':l.no)+'</span><span><b>'+esc(l.t)+'</b><small>'+(sk?'<span style="color:var(--mute)">Convalidada</span>':starsH(s))+(due?' <span style="color:var(--mute);letter-spacing:0">· repasar</span>':'')+'</small></span></button>'}).join('')+(u.L.filter(l=>lesStars(l,p)).length>=2?'<button class="les rv" data-rv="'+ui+'"><span class="num">↻</span><span><b>Repaso de la unidad</b><small>Mezcla de lo que ya sabes</small></span></button>':'')+'</div></section>').join('')}
+$('#units').onclick=e=>{const r=e.target.closest('[data-rv]');if(r){openLesson(unitReview(+r.dataset.rv));return}const b=e.target.closest('[data-l]');if(b)openLesson(LESSONS.find(l=>l.id===b.dataset.l))};
+function unitReview(ui){const u=UNITS[ui],p=lprog(),dk=dkey(new Date()),rnd=rng(hash('rv'+ui+dk)),pool=[];for(const l of u.L){if(!lesStars(l,p))continue;l.items.forEach((it,i)=>{if(!it.opt&&!it.song)pool.push({...it,n:l.t+' · '+it.n,seed:hash(l.id+':'+i+':'+dk)})})}for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  return{id:'rv-u'+ui,t:'Repaso de «'+u.t+'»',no:'↻',u:ui,d:'Recuperar lo aprendido, mezclado y sin aviso, es lo que más fija la memoria (práctica intercalada y de recuperación). Cinco ejercicios de lecciones que ya hiciste.',items:pool.slice(0,5)}}
 $('#go').onclick=()=>openLesson(nextLesson());
 function kbSVG(spec){const ks=[];let h='R';for(const tok of spec.split(/\s+/)){if(/^[RL]:/.test(tok)){h=tok[0];const r=tok.slice(2);if(r)ks.push([r,h]);continue}ks.push([tok,h])}
   const keys=ks.map(([t,h])=>{const[p,f]=t.split('_');return{m:nm(p),f:+f||0,h}});let lo=Math.min(...keys.map(k=>k.m)),hi=Math.max(...keys.map(k=>k.m));
@@ -1127,7 +1135,7 @@ function openLesson(l){const p=lprog(),r=p[l.id]||{},u=UNITS[l.u],i=LESSONS.inde
    '<div class="items">'+l.items.map((it,k)=>'<div class="item"><b>'+esc(it.n)+(it.mode==='play'?' <small style="color:var(--mute)">· a tempo</small>':'')+((r['v'+k]||0)>0?' <small style="color:var(--mute)">· versión más difícil</small>':(r['v'+k]||0)<0?' <small style="color:var(--mute)">· versión más fácil</small>':'')+'</b><span class="stars">'+starsH(r[k]||0)+'</span><button class="btn'+(k===l.items.findIndex((_,j)=>!r[j])?' pri':'')+'" data-i="'+k+'">'+(r[k]?'Repetir':'Empezar')+'</button></div>').join('')+'</div>'+
    (nx?'<p style="margin:0;text-align:right"><button class="btn" data-a="nextl">Siguiente lección ›</button></p>':'')+(l.daily&&l.items.every((_,k)=>r[k]!=null)?'<p style="margin:0;text-align:right"><button class="btn pri" data-a="newday">¡Hecha! Otra práctica</button></p>':'');
   $('#les').classList.remove('hide');$('#les').dataset.l=l.id;const pb=$('#lesP .btn.pri');(pb||$('#lesP .x')).focus()}
-$('#lesP').onclick=e=>{const id=$('#les').dataset.l,l=id==='place'?PLACE:id.startsWith('daily')?dailyLesson():LESSONS.find(x=>x.id===id);const b=e.target.closest('[data-i],[data-a]');if(!b)return;
+$('#lesP').onclick=e=>{const id=$('#les').dataset.l,l=id==='place'?PLACE:id.startsWith('daily')?dailyLesson():id.startsWith('rv-u')?unitReview(+id.slice(4)):LESSONS.find(x=>x.id===id);const b=e.target.closest('[data-i],[data-a]');if(!b)return;
   if(b.dataset.a==='newday'){const pl=store.get('plan',null);store.set('plan',null);const n=dailyPlan();n.id=pl.id;n.items.forEach((it,i)=>it.seed=hash(n.id+':x'+Date.now()+i));store.set('plan',n);const pp=lprog();delete pp[n.id];store.set('les',pp);openLesson(dailyLesson());return}
   if(b.dataset.a==='close')$('#les').classList.add('hide');else if(b.dataset.a==='nextl')openLesson(LESSONS[LESSONS.indexOf(l)+1]);else openItem(l,+b.dataset.i)};
 $('#les').addEventListener('click',e=>{if(e.target.id==='les')$('#les').classList.add('hide')});
@@ -1182,7 +1190,7 @@ $('#cdS').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.cd=+b.
 $('#goal').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.goal=+b.dataset.v;saveCfg();segs();renderToday()};
 $('#names').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.names=b.dataset.v;saveCfg();segs()};
 $('#aid').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.aid=b.dataset.v;saveCfg();segs()};
-for(const k of['own','metro','fing','adapt','count','big','rev','mout'])$('#'+k).onclick=()=>{audio();cfg[k]=!cfg[k];saveCfg();segs();document.body.classList.toggle('big',!!cfg.big);if(REVG)REVG.gain.value=cfg.rev?0.22:0;if(k==='mout'&&cfg.mout){const o=mOut();toast(o?'Sonará por tu piano: '+(o.name||'salida MIDI'):'No encuentro salida MIDI: conecta el piano y abre Tecla con MIDI (ver «Conectar piano»)');if(o)synth(60,90,.5)}};
+for(const k of['own','metro','fing','adapt','count','big','rev','mout','say','moutBand'])$('#'+k).onclick=()=>{audio();cfg[k]=!cfg[k];saveCfg();segs();document.body.classList.toggle('big',!!cfg.big);if(REVG)REVG.gain.value=cfg.rev?0.22:0;if(k==='mout'&&cfg.mout){const o=mOut();toast(o?'Sonará por tu piano: '+(o.name||'salida MIDI'):'No encuentro salida MIDI: conecta el piano y abre Tecla con MIDI (ver «Conectar piano»)');if(o)synth(60,90,.5)}};
 $('#vol').oninput=e=>{cfg.vol=+e.target.value;audio();if(MASTER)MASTER.gain.value=cfg.vol;saveCfg()};
 $('#micb').onclick=()=>{if(cfg.mic)micOff();else micOn();segs()};
 

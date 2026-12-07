@@ -18,7 +18,8 @@ App web gratuita al estilo Simply Piano: las notas caen (o aparecen en partitura
 - Primera vista: una pieza nueva a tu nivel cada vez, con preparación previa y nota de examen (notas, ritmo y continuidad).
 - Grábate: al terminar, escucha cómo ha sonado tu interpretación o guárdala como archivo MIDI.
 - Modo memoria en 3 niveles (cada vez ves menos notas) y transporte de tonalidad de cada canción.
-- Salida MIDI: la app puede sonar por los altavoces de tu piano digital.
+- Salida MIDI: la app puede sonar por los altavoces de tu piano digital (y la banda también, si tiene sonidos General MIDI).
+- Repaso de cada unidad con ejercicios mezclados (práctica intercalada) y opción de decir en voz alta el nombre de cada nota.
 - Sonido de piano de cola, piano eléctrico u órgano; «Seguir practicando» con tus últimas canciones; escucha un trozo de cada canción antes de abrirla; reverberación opcional.
 - Recuerda la velocidad y la mano de cada canción; confeti al conseguir ★★★ o tu objetivo diario; cuenta cuántas veces tocas cada canción (orden «Más tocadas»); pista con nota y dedo si te atascas en modo Aprender.
 - Informe de progreso en texto para tu profesor.
