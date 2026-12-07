@@ -1773,8 +1773,9 @@ function applyStep(){const st=S.study.steps[S.study.i];S.hands=st.h;S.mode=st.mo
   if(st.b==null){S.loop=null;updLoop();reset(0);S.t=-2*S.speed;S.ap=S.mp=S.bi=0}else{S.loop={a:st.a,b:st.b,n:'s'};updLoop();seekTo(st.a,true)}S.playing=true;updPlay();updHud()}
 function studyPass(){const st=S.study.steps[S.study.i];if(S.mode==='listen'){S.study.i++;const m=store.get('study',{});m[S.id]=S.study.i;store.set('study',m);applyStep();return}let tot=0,hit=0;for(const n of S.song.notes){if(n.t<st.a-1e-6||n.t>=st.b||!active(n))continue;tot++;if(n.hit)hit++}
   const acc=S.mode==='learn'?hit/Math.max(1,hit+S.wrong):hit/Math.max(1,tot+S.wrong*.5);
-  if(acc>=.85){S.study.i++;S.study.fails=0;S.study.slow=1;const m=store.get('study',{});m[S.id]=S.study.i;store.set('study',m);pop('¡Paso superado!','#7fdc6a')}
-  else{S.study.fails++;if(S.study.fails>=2){S.study.slow=(S.study.slow||1)*.85;S.study.fails=0;pop('Más despacio','#e3a91c')}else pop(Math.round(acc*100)+' %: otra vez','#e3a91c')}
+  if(acc>=.85&&cfg.back&&st.mode==='play'&&!st.rhythm&&st.b!=null&&(S.study.ok=(S.study.ok||0)+1)<2){pop('¡Bien! Otra vez para fijarlo','#7fdc6a');applyStep();return}
+  if(acc>=.85){S.study.ok=0;S.study.i++;S.study.fails=0;S.study.slow=1;const m=store.get('study',{});m[S.id]=S.study.i;store.set('study',m);pop('¡Paso superado!','#7fdc6a')}
+  else{S.study.ok=0;S.study.fails++;if(S.study.fails>=2){S.study.slow=(S.study.slow||1)*.85;S.study.fails=0;pop('Más despacio','#e3a91c')}else pop(Math.round(acc*100)+' %: otra vez','#e3a91c')}
   applyStep()}
 $('#studyB').onclick=()=>{if(!S.song||S.song.ex)return;audio();if(S.study){S.study=null;S.loop=null;updLoop();segs();updHud();return}
   const steps=studyPlan(S.song),sv=store.get('study',{})[S.id]||0;S.study={steps,i:Math.min(sv,steps.length-1),fails:0,slow:1};segs();applyStep();
